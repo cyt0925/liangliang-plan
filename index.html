@@ -6,23 +6,22 @@
 <title>慈安社區據點計畫</title>
 <meta name="claude:search" content="慈安與文山倆倆日照合作設立社區照顧關懷據點的專案小站。像手機 App 一樣有五個分頁：集章卡首頁、三條路線、時程、經費試算、工具箱。可以點關卡蓋章、回答三個先決問題得到建議路線、拉滑桿算成本、勾待辦與文件、修改法規追蹤表。夜晚森林的深色插畫風格，螢光綠點綴，繁體中文，也可當作專案儀表板或籌備進度表。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* 夜晚的森林：墨綠底、螢光萊姆當作螢火蟲的光、提燈的暖黃。單一深色主題。底部五個分頁，內容左對齊。 */
-:root{color-scheme:dark;--paper:#09120D;--card:#101D16;--ink:#E6F3E4;--soft:#8FA998;--line:#234031;--g:180,255,100;--teal:#B4FF64;--teal-d:#B4FF64;--teal-t:rgba(180,255,100,.12);--pink:#FF9B73;--pink-t:rgba(255,155,115,.14);--yolk:#FFC46B;--yolk-t:rgba(255,196,107,.12);--night:#09120D;--display:"Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+:root{color-scheme:dark;--paper:#09120D;--card:#101D16;--ink:#E6F3E4;--soft:#8FA998;--line:#234031;--g:180,255,100;--teal:#B4FF64;--teal-d:#B4FF64;--teal-t:rgba(180,255,100,.12);--pink:#FF9B73;--pink-t:rgba(255,155,115,.14);--yolk:#FFC46B;--yolk-t:rgba(255,196,107,.12);--night:#09120D;--display:"Noto Serif TC","Songti TC","PMingLiU",serif;--body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 *{box-sizing:border-box}
 html,body{height:100%}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--body);display:flex;flex-direction:column;overflow:hidden}
-h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.25;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.3;letter-spacing:.04em;margin:0;text-wrap:balance}
 p{margin:0}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 a{color:var(--teal-d)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .num{font-family:var(--display);font-variant-numeric:tabular-nums}
 #view{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .page{max-width:560px;margin:0 auto;padding:0 16px 32px;display:flex;flex-direction:column;gap:22px}
-.page[hidden]{display:none}
-.page.in{animation:pagein .28s ease-out}
+.page[hidden]{display:none!important}
 @keyframes pagein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .h{font-size:1.5rem;margin-top:22px}
 .sub{color:var(--soft);font-size:.95rem;margin-top:-14px}
@@ -36,16 +35,7 @@ a{color:var(--teal-d)}
 
 <!-- ========== 首頁 ========== -->
 <style>
-.hero{background:var(--yolk);margin:0 -16px;padding:18px 16px 0;position:relative;overflow:hidden}
-.hero h1{font-size:1.9rem}
-.hero .who{font-size:.9rem;font-weight:500;margin-bottom:6px}
-.hero svg{display:block;width:100%;height:auto;margin-top:6px}
-.rays{transform-origin:330px 52px;animation:spin 40s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.steam{animation:steam 3s ease-in-out infinite}
-.steam.b{animation-delay:1.2s}
-@keyframes steam{0%{opacity:0;transform:translateY(4px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-10px)}}
-.ticket{display:flex;align-items:stretch;border:2px solid var(--ink);border-radius:18px;background:var(--card);margin-top:-8px;position:relative;z-index:1;overflow:hidden}
+.ticket{display:flex;align-items:stretch;border:2px solid var(--ink);border-radius:18px;background:var(--card);overflow:hidden}
 .ticket .d{background:var(--pink);color:#fff;padding:10px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:2px dashed var(--ink)}
 .ticket .d b{font-family:var(--display);font-size:2.4rem;line-height:1;font-weight:400}
 .ticket .d span{font-size:.8rem}
@@ -87,46 +77,25 @@ a{color:var(--teal-d)}
 .sync{font-size:.8rem;color:var(--soft);text-align:center}
 </style>
 <section class="page" id="p-home">
-  <div class="hero">
-    <div class="who">慈安 × 文山倆倆日照</div>
-    <h1>請里內長輩<br>來倆倆吃飯、動一動</h1>
-    <svg viewBox="0 0 390 240" role="img" aria-label="插畫：夜晚的森林裡，長輩圍著點了提燈的圓桌共餐，螢火蟲在四周飛">
-      <defs>
-        <radialGradient id="lamp" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFC46B" stop-opacity=".55"/><stop offset="1" stop-color="#FFC46B" stop-opacity="0"/></radialGradient>
-        <radialGradient id="moonh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#E9F5C8" stop-opacity=".35"/><stop offset="1" stop-color="#E9F5C8" stop-opacity="0"/></radialGradient>
-      </defs>
-      <circle cx="326" cy="44" r="52" fill="url(#moonh)"/><circle cx="326" cy="44" r="19" fill="#E9F5C8"/>
-      <g fill="#10241A"><path d="M0 190l26-92 26 92zM40 190l30-120 30 120zM92 190l24-84 24 84zM270 190l28-108 28 108zM318 190l26-90 26 90zM352 190l22-70 22 70z"/></g>
-      <g fill="#16301F"><path d="M-10 205l34-118 34 118zM120 205l30-104 30 104zM226 205l26-86 26 86zM340 205l34-124 34 124z"/></g>
-      <path d="M0 196q195-22 390 0v44H0z" fill="#0D1B13"/>
-      <g><rect x="58" y="118" width="10" height="92" fill="#0A150F"/><circle cx="63" cy="92" r="40" fill="#1C3D29"/><circle cx="34" cy="112" r="26" fill="#1C3D29"/><circle cx="92" cy="112" r="28" fill="#214A31"/></g>
-      <g><rect x="24" y="150" width="6" height="56" fill="#3A2A18"/><rect x="6" y="140" width="68" height="34" rx="6" fill="#132A1D" stroke="#B4FF64" stroke-width="2"/>
-        <text x="40" y="163" text-anchor="middle" font-family="Huninn,Noto Sans TC,sans-serif" font-size="15" fill="#B4FF64">倆倆 222</text></g>
-      <circle class="lampglow" cx="262" cy="176" r="96" fill="url(#lamp)"/>
-      <g stroke="#09120D" stroke-width="2.5">
-        <circle cx="206" cy="150" r="13" fill="#F6D3B3"/><path d="M194 146a12 12 0 0 1 24 0z" fill="#F3F3F3"/>
-        <rect x="190" y="163" width="32" height="40" rx="12" fill="#5FA873"/>
-        <circle cx="262" cy="142" r="13" fill="#F6D3B3"/><circle cx="262" cy="127" r="6" fill="#D9D9E3"/><path d="M250 139a12 12 0 0 1 24 0z" fill="#D9D9E3"/>
-        <rect x="246" y="155" width="32" height="46" rx="12" fill="#FFC46B"/>
-        <circle cx="318" cy="150" r="13" fill="#F6D3B3"/><path d="M306 147a12 12 0 0 1 24 0z" fill="#2A2A33"/>
-        <rect x="302" y="163" width="32" height="40" rx="12" fill="#E6F3E4"/>
-        <ellipse cx="262" cy="202" rx="92" ry="21" fill="#F2E7C9"/>
-        <g fill="#FFFDF4"><ellipse cx="218" cy="199" rx="13" ry="6"/><ellipse cx="306" cy="199" rx="13" ry="6"/></g>
-        <rect x="254" y="184" width="16" height="18" rx="4" fill="#FFC46B"/><path d="M256 184q6-9 12 0" fill="none"/>
-      </g>
-      <g fill="none" stroke="#F2E7C9" stroke-width="2" stroke-linecap="round" opacity=".7"><path class="steam" d="M216 191c-4-5 4-7 0-12"/><path class="steam b" d="M308 191c-4-5 4-7 0-12"/></g>
-      <g class="ffs" fill="#B4FF64">
-        <circle class="ff" cx="120" cy="70" r="2.4" style="animation-delay:-1s"/><circle class="ff" cx="168" cy="120" r="2" style="animation-delay:-3.2s"/>
-        <circle class="ff" cx="226" cy="64" r="2.6" style="animation-delay:-2.1s"/><circle class="ff" cx="352" cy="118" r="2.2" style="animation-delay:-4.4s"/>
-        <circle class="ff" cx="146" cy="176" r="2" style="animation-delay:-.4s"/><circle class="ff" cx="286" cy="96" r="2.2" style="animation-delay:-5.3s"/>
-        <circle class="ff" cx="372" cy="170" r="2.4" style="animation-delay:-2.8s"/><circle class="ff" cx="20" cy="96" r="2" style="animation-delay:-3.9s"/>
-        <circle class="ff" cx="188" cy="34" r="1.8" style="animation-delay:-1.7s"/><circle class="ff" cx="98" cy="150" r="2.2" style="animation-delay:-4.9s"/>
-      </g>
-    </svg>
-  </div>
-  <div class="ticket">
-    <div class="d"><b class="num" id="daysLeft">30</b><span>天</span></div>
-    <div class="t"><b>1 月 15 日前要送件</b><span>錯過就是明年。點下面的關卡，一關一關來。</span></div>
+  <div class="hero" id="hero">
+    <div class="scene" aria-hidden="true">
+      <div class="lay photo" data-d="1"><i style="background-image:url(img/dining.jpg)"></i></div>
+      <div class="tint"></div>
+      <div class="mist m2"></div>
+      <div class="mist m3"></div>
+      <div class="hero-fade"></div>
+    </div>
+    <div class="hero-in">
+      <div class="hero-tx">
+        <div class="who">慈安 × 文山倆倆日照</div>
+        <h1>請里內長輩<br><em>來倆倆吃飯、動一動</em></h1>
+        <div class="wslide" role="img" aria-label="共餐、健康促進、問安"><div class="wtrack" aria-hidden="true"><span>共餐</span><span>健康促進</span><span>問安</span></div></div>
+      </div>
+      <div class="ticket">
+        <div class="d"><b class="num" id="daysLeft">30</b><span>天</span></div>
+        <div class="t"><b>1 月 15 日前要送件</b><span>錯過就是明年。點下面的關卡，一關一關來。</span></div>
+      </div>
+    </div>
   </div>
 
   <div class="card">
@@ -136,9 +105,9 @@ a{color:var(--teal-d)}
   </div>
 
   <h2 class="h">三題先問清楚</h2>
-  <p class="sub">往左滑，答完會告訴你走哪條路。</p>
+  <p class="sub"><span class="swipe">往左滑，</span>答完會告訴你走哪條路。</p>
   <div class="gates" id="gates"></div>
-  <div class="verdict" id="verdict"></div>
+  <div class="aura"><div class="verdict" id="verdict"></div></div>
   <p class="sync" id="syncNote">勾選與修改會存在這台裝置。</p>
 </section>
 
@@ -172,14 +141,14 @@ a{color:var(--teal-d)}
   <div class="stairs">
     <svg viewBox="0 0 390 210" role="group" aria-label="三階路線">
       <g fill="#10241A"><path d="M10 150l20-70 20 70zM300 62l16-48 16 48zM150 106l14-44 14 44z"/></g>
-      <g class="st" data-r="0" tabindex="0" role="button" aria-label="第一階 社區共餐"><rect x="1" y="150" width="129" height="62" fill="#132A1D" stroke="#2F5540" stroke-width="2"/><text x="65" y="187" text-anchor="middle" font-family="Huninn,Noto Sans TC,sans-serif" font-size="17" fill="#E6F3E4">社區共餐</text></g>
-      <g class="st" data-r="1" tabindex="0" role="button" aria-label="第二階 關懷據點"><rect x="130" y="106" width="130" height="106" fill="#132A1D" stroke="#2F5540" stroke-width="2"/><text x="195" y="150" text-anchor="middle" font-family="Huninn,Noto Sans TC,sans-serif" font-size="17" fill="#E6F3E4">關懷據點</text></g>
-      <g class="st" data-r="2" tabindex="0" role="button" aria-label="第三階 C 級巷弄長照站"><rect x="260" y="62" width="129" height="150" fill="#132A1D" stroke="#2F5540" stroke-width="2"/><text x="325" y="112" text-anchor="middle" font-family="Huninn,Noto Sans TC,sans-serif" font-size="17" fill="#E6F3E4">C 級長照站</text></g>
-      <g id="walker"><circle cx="18" cy="-14" r="16" fill="#FFC46B" opacity=".25"/><circle cx="18" cy="-14" r="4" fill="#FFC46B"/><circle cx="0" cy="-34" r="11" fill="#F6D3B3" stroke="#09120D" stroke-width="2.5"/><path d="M-10 -37a10 10 0 0 1 20 0z" fill="#F3F3F3" stroke="#09120D" stroke-width="2.5"/><rect x="-12" y="-23" width="24" height="23" rx="9" fill="#5FA873" stroke="#09120D" stroke-width="2.5"/></g>
+      <g class="st" data-r="0" tabindex="0" role="button" aria-label="第一階 社區共餐"><rect x="1" y="150" width="129" height="62" fill="#132A1D" stroke="#2F5540" stroke-width="2"/><text x="65" y="187" text-anchor="middle" font-family="Noto Serif TC,serif" font-size="17" fill="#E6F3E4">社區共餐</text></g>
+      <g class="st" data-r="1" tabindex="0" role="button" aria-label="第二階 關懷據點"><rect x="130" y="106" width="130" height="106" fill="#132A1D" stroke="#2F5540" stroke-width="2"/><text x="195" y="150" text-anchor="middle" font-family="Noto Serif TC,serif" font-size="17" fill="#E6F3E4">關懷據點</text></g>
+      <g class="st" data-r="2" tabindex="0" role="button" aria-label="第三階 C 級巷弄長照站"><rect x="260" y="62" width="129" height="150" fill="#132A1D" stroke="#2F5540" stroke-width="2"/><text x="325" y="112" text-anchor="middle" font-family="Noto Serif TC,serif" font-size="17" fill="#E6F3E4">C 級長照站</text></g>
+      <g id="walker"><circle cy="-16" r="26" fill="#FFC46B" opacity=".14"/><circle cy="-16" r="14" fill="#FFC46B" opacity=".3"/><circle cy="-16" r="6" fill="#FFE3AE"/></g>
       <g><path d="M372 62V28" stroke="#B4FF64" stroke-width="2.5"/><path d="M372 28l-22 8 22 8z" fill="#B4FF64"/></g>
     </svg>
   </div>
-  <div class="card rt" id="routeBox"></div>
+  <div class="aura"><div class="card rt" id="routeBox"></div></div>
   <div class="note"><b>老闆說的「C 據點」多半是第三階。</b>它不能直接申請，要先把第二階做起來，所以這半年的目標是第二階。</div>
 
   <h2 class="h">第二階怎麼送件</h2>
@@ -486,14 +455,6 @@ a{color:var(--teal-d)}
 #view{overflow-x:hidden}
 .card,.gate,.ev,.wk,.rd,.tel,.stairs{border:1px solid var(--line)}
 :focus-visible{outline:2px solid var(--teal)}
-.hero{background:linear-gradient(#0C1A12,#122619 70%,#0D1B13);color:var(--ink)}
-.hero .who{color:var(--teal)}
-.rays{animation:none}
-.ff{animation:ffdrift 7s ease-in-out infinite;filter:drop-shadow(0 0 4px rgba(var(--g),.9))}
-.ff:nth-child(even){animation-duration:9s}
-@keyframes ffdrift{0%,100%{transform:translate(0,0);opacity:.15}25%{opacity:1}50%{transform:translate(14px,-18px);opacity:.3}75%{transform:translate(-8px,-6px);opacity:1}}
-.lampglow{animation:lamp 3.5s ease-in-out infinite;transform-origin:262px 176px}
-@keyframes lamp{50%{transform:scale(1.06);opacity:.85}}
 .ticket{border:1px solid var(--line)}
 .ticket .d{background:var(--pink-t);color:var(--pink);border-right:1px dashed var(--line)}
 .slot .ring{border:1px dashed var(--soft)}
@@ -537,21 +498,260 @@ a{color:var(--teal-d)}
 .tabs{background:#0C1711;border-top:1px solid var(--line)}
 .tabs button[aria-current="page"]{color:var(--teal)}
 .tabs button[aria-current="page"] .ic{background:var(--teal-t);box-shadow:0 0 12px rgba(var(--g),.35)}
-/* 按鈕樣式改自 Uiverse.io by polina066 */
-.gbtn{--color:180,255,100;border-radius:.5em;transition:.3s;background-color:rgba(var(--color),.2);color:rgb(var(--color));fill:rgb(var(--color));font-family:var(--display);font-weight:400;font-size:1.05rem;letter-spacing:.1em;cursor:pointer;border:2px solid rgb(var(--color));box-shadow:0 0 10px rgba(var(--color),.4);outline:none;display:inline-flex;align-items:center;padding:.45em 1em;align-self:flex-start}
-.gbtn span{transform:scale(.9);transition:.3s}
-.gbtn svg{height:1em;width:.7em;font-size:16px;transform:scale(.8) translateX(30%);transition:.3s}
-@media (hover:hover){.gbtn svg{font-size:0;width:0;transform:scale(.5) translateX(0) rotate(-180deg)}.gbtn:hover{box-shadow:0 0 0 5px rgba(var(--color),.5)}.gbtn:hover span{transform:scale(1)}.gbtn:hover svg{font-size:16px;width:.7em;transform:scale(1) translateX(20%) rotate(0)}}
-.gbtn:active{transition:0s;box-shadow:0 0 0 5px rgb(var(--color))}
-.gbtn:focus-visible{box-shadow:0 0 0 5px rgba(var(--color),.5)}
-.verdict .gbtn,.btn.gbtn{background-color:rgba(var(--color),.2);color:rgb(var(--color));margin-top:6px}
-/* 切頁動畫取自 Codrops PageTransitions 的 moveFromRightFade / moveFromLeftFade */
-.page.in{animation:none}
-.page.fromR{animation:moveFromRightFade .45s ease both}
-.page.fromL{animation:moveFromLeftFade .45s ease both}
-@keyframes moveFromRightFade{from{opacity:.3;transform:translateX(100%)}}
-@keyframes moveFromLeftFade{from{opacity:.3;transform:translateX(-100%)}}
 </style>
+<style>
+/* ===== 森林、特效與響應式 ===== */
+/* 分頁疊放與切頁動畫取自 Codrops PageTransitions（scaleDown 搭配 moveFromRight / moveFromLeft） */
+#view{position:relative;overflow:hidden;perspective:1200px;container-type:inline-size;min-width:0;min-height:0}
+.page{--maxw:560px;--pad:16px;position:absolute;inset:0;max-width:none;margin:0;padding:0 var(--pad) 40px;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--paper);backface-visibility:hidden;transform:translate3d(0,0,0)}
+@supports (width:1cqw){.page{--pad:max(16px,calc((100cqw - var(--maxw))/2))}}
+.page>*{flex-shrink:0}
+.page.pt-ontop{z-index:2}
+.pt-scaleDown{animation:scaleDown .7s ease both}
+.pt-moveFromRight{animation:moveFromRight .6s ease both}
+.pt-moveFromLeft{animation:moveFromLeft .6s ease both}
+@keyframes scaleDown{to{opacity:0;transform:scale(.8)}}
+@keyframes moveFromRight{from{transform:translateX(100%)}}
+@keyframes moveFromLeft{from{transform:translateX(-100%)}}
+.tool.in{animation:scaleUp .45s ease both}
+@keyframes scaleUp{from{opacity:0;transform:scale(.94)}}
+.tabs{position:relative;z-index:4}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+
+/* 首頁的森林 */
+.hero{position:relative;margin:0 calc(-1*var(--pad));padding:0;height:min(72svh,560px);min-height:420px;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;color:var(--ink);background:linear-gradient(#050C09,#0A1B14 36%,#16382A 66%,#22503A)}
+.hero .lay{position:absolute;inset:0 -5%;will-change:transform}
+.hero .lay svg{display:block;width:100%;height:100%;animation:rise 1.5s cubic-bezier(.2,.8,.2,1) both}
+.hero .lay[data-d="2"] svg{animation-delay:.12s}.hero .lay[data-d="3"] svg{animation-delay:.24s}.hero .lay[data-d="4"] svg{animation-delay:.36s}
+@keyframes rise{from{transform:translateY(60px);opacity:0}}
+.moon{position:absolute;left:66%;top:12%;width:clamp(54px,9cqw,96px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 36%,#FAFDE8,#E6F1C4 58%,#D0E0A6);animation:moonrise 2.4s cubic-bezier(.2,.8,.2,1) both}
+.moon::before{content:"";position:absolute;inset:-260%;border-radius:50%;background:radial-gradient(closest-side,rgba(233,245,200,.42),rgba(233,245,200,.16) 30%,rgba(233,245,200,.05) 60%,transparent);z-index:-1}
+@keyframes moonrise{from{transform:translateY(90px);opacity:0}}
+.stars{position:absolute;inset:0 0 45%;background-image:radial-gradient(1.4px 1.4px at 8% 16%,#E6F3E4 50%,transparent 51%),radial-gradient(1.2px 1.2px at 22% 42%,#E6F3E4 50%,transparent 51%),radial-gradient(1.6px 1.6px at 37% 12%,#E6F3E4 50%,transparent 51%),radial-gradient(1px 1px at 52% 34%,#E6F3E4 50%,transparent 51%),radial-gradient(1.4px 1.4px at 88% 52%,#E6F3E4 50%,transparent 51%),radial-gradient(1.2px 1.2px at 94% 10%,#E6F3E4 50%,transparent 51%);animation:twinkle 5s ease-in-out infinite}
+.stars.s2{background-image:radial-gradient(1.2px 1.2px at 14% 62%,#E6F3E4 50%,transparent 51%),radial-gradient(1.5px 1.5px at 30% 26%,#E6F3E4 50%,transparent 51%),radial-gradient(1px 1px at 46% 58%,#E6F3E4 50%,transparent 51%),radial-gradient(1.3px 1.3px at 58% 8%,#E6F3E4 50%,transparent 51%),radial-gradient(1.2px 1.2px at 80% 20%,#E6F3E4 50%,transparent 51%);animation-delay:-2.5s}
+@keyframes twinkle{50%{opacity:.25}}
+.rays{position:absolute;inset:-20%;mix-blend-mode:screen;background:conic-gradient(from 178deg at 64% 29%,transparent 0deg,rgba(233,245,200,.13) 5deg,transparent 11deg,transparent 18deg,rgba(233,245,200,.09) 23deg,transparent 31deg,transparent 38deg,rgba(233,245,200,.12) 44deg,transparent 51deg,transparent 60deg,rgba(233,245,200,.07) 66deg,transparent 74deg,transparent 360deg);-webkit-mask-image:radial-gradient(circle at 64% 29%,#000,transparent 62%);mask-image:radial-gradient(circle at 64% 29%,#000,transparent 62%);transform-origin:64% 29%;animation:rays 11s ease-in-out infinite}
+@keyframes rays{0%,100%{opacity:.55;transform:rotate(-1.5deg)}50%{opacity:1;transform:rotate(1.5deg)}}
+.mist{position:absolute;left:-30%;width:160%;height:26%;background:radial-gradient(40% 50% at 22% 50%,rgba(200,235,210,.17),transparent 70%),radial-gradient(34% 46% at 60% 56%,rgba(200,235,210,.13),transparent 70%),radial-gradient(30% 42% at 88% 44%,rgba(200,235,210,.15),transparent 70%);animation:drift 36s ease-in-out infinite alternate}
+.mist.m1{top:40%}.mist.m2{top:54%;animation-duration:48s;animation-direction:alternate-reverse}.mist.m3{top:68%;animation-duration:30s}
+@keyframes drift{from{transform:translateX(-9%)}to{transform:translateX(9%)}}
+.hero-fade{position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,rgba(9,18,13,.72) 55%,var(--paper))}
+.hero-in{position:relative;padding:0 var(--pad) 18px;display:flex;flex-direction:column;gap:14px}
+.hero .who{color:var(--teal);font-size:.9rem;font-weight:500;margin-bottom:6px;animation:txin .9s .5s ease both}
+.hero h1{font-size:clamp(1.9rem,5.4cqw,3.5rem);text-shadow:0 2px 26px rgba(0,0,0,.7);animation:txin .9s .65s ease both}
+@keyframes txin{from{opacity:0;transform:translateY(16px)}}
+.hero .ticket{margin:0;background:rgba(9,18,13,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(var(--g),.22);animation:txin .9s .85s ease both}
+
+/* 捲到才浮現、游標帶光 */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media (hover:hover){
+  .tabs button:hover{color:var(--ink)}
+  .chips button:hover,.yn button:hover{border-color:var(--teal)}
+}
+.gate{width:min(82%,340px)}
+.chips{margin:0 calc(-1*var(--pad));padding-left:var(--pad);padding-right:var(--pad)}
+.gates{margin:0 calc(-1*var(--pad));padding-left:var(--pad);padding-right:var(--pad)}
+
+/* 平板 */
+@media (min-width:640px){
+  .page{--maxw:680px}
+  .h{font-size:1.7rem}
+  .weeks{grid-template-columns:repeat(4,1fr)}
+}
+/* 寬螢幕：左側導覽、兩欄 */
+@media (min-width:960px){
+  .page{--maxw:1080px;padding-bottom:64px;gap:26px}
+  .page>*{min-width:0}
+  .swipe{display:none}
+  .hero-in{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:32px;padding-bottom:30px}
+  .hero .ticket{flex:none;max-width:400px}
+  #p-home,#p-route,#p-money{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:30px;align-content:start}
+  #p-home>*,#p-route>*,#p-money>*{grid-column:1/-1}
+  #p-home{grid-template-rows:repeat(6,auto) 1fr}
+  #p-home>.card{grid-column:1;grid-row:2/8}
+  #p-home>.h,#p-home>.sub,#p-home>.gates{grid-column:2}
+  #p-home>.sync{text-align:left}
+  .gates{flex-direction:column;overflow:visible;margin:0;padding:0}
+  .gate{width:auto}
+  #p-route>.stairs{grid-column:1;align-self:start}
+  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 24px}
+  .fl:not(:last-child)::before{display:none}
+  #p-time{--maxw:760px}
+  #p-money>.seg{max-width:420px}
+  #p-money>.seg+.card{grid-column:1;grid-row:span 2}
+  #p-money>.cap,#p-money>.cap+.card{grid-column:2}
+  .tool{display:grid;grid-template-columns:1fr 1fr;gap:18px 30px;align-items:start}
+  .tool>*{min-width:0}
+  .tool>p,#t-docs>.card,#t-red>.red{grid-column:1/-1}
+  #dcList{columns:2;column-gap:30px}
+  #dcList .ck,#dcList .grp{break-inside:avoid}
+  #t-red .red{grid-template-columns:1fr 1fr;align-items:start}
+  #t-day>.day{grid-row:span 2}
+  #t-day .weeks{grid-template-columns:1fr 1fr}
+}
+
+/* ===== 第三層：去框、玻璃導覽、暖色點綴 ===== */
+:root{--ink:#F2ECDF;--soft:#A9B5A3;--line:rgba(242,236,223,.14);--warm:#F0B07A;--warm-2:#E98F6B;--card:transparent}
+body{background:#060D09}
+h1,h2,h3{font-weight:400}
+
+/* 背景：綠色調照片，跟著分頁淡入淡出 */
+#bk{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--paper)}
+#bk i{position:absolute;inset:-5%;background:center/cover no-repeat;opacity:0;transition:opacity 1.4s ease;animation:bkdrift 46s ease-in-out infinite alternate}
+#bk i.on{opacity:1}
+#bk::before{content:"";position:absolute;inset:0;z-index:1;background:#145C38;mix-blend-mode:multiply}
+#bk::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(rgba(6,20,13,.72),rgba(6,20,13,.86))}
+@keyframes bkdrift{to{transform:scale(1.08) translate(-1.5%,-1%)}}
+#view{z-index:1}
+.page{background:none;padding-bottom:128px;gap:30px}
+
+/* 導覽列：浮在畫面上的玻璃膠囊 */
+.tabs{position:fixed;z-index:4;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;border:1px solid rgba(242,236,223,.16);border-radius:999px;background:rgba(12,24,17,.6);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.tabs button{transition:color .3s}
+.tabs button[aria-current="page"] .ic{background:rgba(var(--g),.14);box-shadow:0 0 14px rgba(var(--g),.35),inset 0 0 0 1px rgba(var(--g),.35)}
+
+/* 首頁 */
+.hero{height:min(86svh,680px);min-height:480px;background:none;overflow:visible}
+.scene{position:absolute;inset:0;overflow:hidden;background:#0A1B14;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.hero-fade{height:100%;background:linear-gradient(rgba(6,20,13,.5),rgba(6,20,13,.15) 30%,rgba(6,20,13,.82) 72%,rgba(6,20,13,.95))}
+.lay.photo{inset:-6% -5%}
+.lay.photo i{position:absolute;inset:0;background:center/cover no-repeat;animation:heroin 2.4s cubic-bezier(.2,.8,.2,1) both,bkdrift 40s 2.4s ease-in-out infinite alternate}
+@keyframes heroin{from{opacity:0;transform:scale(1.14)}}
+.tint{position:absolute;inset:0;background:#145C38;mix-blend-mode:multiply}
+.scene .mist{mix-blend-mode:screen}
+.hero .who{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:.8rem;letter-spacing:.22em;margin-bottom:12px}
+.hero .who::before,.h::before{content:"";flex:none;width:12px;height:15px;border-radius:6px 6px 2px 2px;background:var(--warm)}
+.hero h1{font-size:clamp(2.1rem,6cqw,4.2rem);line-height:1.25;letter-spacing:.03em}
+.hero h1 em{font-style:normal;color:var(--warm)}
+.hero .ticket{border:0;border-top:1px solid var(--line);border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding-top:14px;align-items:center;gap:16px;overflow:visible}
+.ticket .d{background:none;border:0;padding:0;flex-direction:row;align-items:baseline;gap:6px;color:var(--warm)}
+.ticket .d b{font-size:3.4rem}
+.ticket .t{padding:0}
+/* From Uiverse.io by javierBarroso - https://uiverse.io/javierBarroso/yellow-panda-85
+   MIT License, Copyright (c) adamgiebl (Adam Giebl), javierBarroso (Javier Barroso)
+   改成首頁的輪播字窗，配色換成主題色 */
+.wslide{width:9.5em;height:2.7em;margin-top:18px;overflow:hidden;border-radius:20px;background:rgba(242,236,223,.07);box-shadow:inset 0 16px 14px rgba(0,0,0,.4),inset 0 -16px 14px rgba(var(--g),.12),1px 1px 2px rgba(242,236,223,.2),-1px -1px 2px rgba(0,0,0,.35);animation:txin .9s .8s ease both}
+.wtrack{position:relative;display:flex;justify-content:space-between;align-items:center;width:300%;height:100%;transform:translateX(0);animation:wslide 6s infinite cubic-bezier(.68,-.55,.265,1.55)}
+.wtrack span{width:33.333%;text-align:center;font-family:var(--display);font-size:1.12rem;letter-spacing:.24em;text-indent:.24em;color:var(--ink);text-shadow:5px 5px 3px rgba(0,0,0,.4)}
+@keyframes wslide{0%,20%{transform:translateX(0)}30%,70%{transform:translateX(-33.33%)}80%,100%{transform:translateX(-66.66%)}}
+
+/* 去框：用留白和細線分段 */
+.h{font-size:1.75rem;margin-top:26px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.sub{margin-top:-20px}
+.card,.gate,.ev,.wk,.rd,.tel,.stairs{border:0;border-radius:0;background:none}
+.card{padding:22px 0 0;border-top:1px solid var(--line)}
+.stairs{overflow:visible}
+.gates{counter-reset:gate}
+.gate{counter-increment:gate;padding:0 0 0 18px;border-left:1px solid var(--line)}
+.gate::before{content:"0" counter(gate);font-family:var(--display);font-size:1.6rem;color:var(--warm);line-height:1}
+.gate h3{font-size:1.15rem}
+.note{background:none;border:0;border-left:2px solid var(--warm);border-radius:0;padding:2px 0 2px 16px}
+.ev{border-bottom:1px solid var(--line)}
+.ev.dead{background:none;border-color:rgba(255,155,115,.5)}
+.ev>button{padding:14px 0}.ev .more p{padding:0 0 14px}
+.tot{gap:18px;text-align:left}
+.tot div{background:none;border-radius:0;border-top:1px solid var(--line);padding:10px 0 0}
+.tot b{font-size:1.5rem}
+.tot small{order:2}
+.mini input,.rform textarea,.rform input{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:6px 0}
+.mini input:focus,.rform textarea:focus,.rform input:focus{outline:0;border-color:var(--teal);box-shadow:0 8px 12px -10px rgba(var(--g),.8)}
+.wk{background:none!important;border-top:1px solid var(--line);padding:12px 0 0}
+.rd{border-bottom:1px solid var(--line)}
+.rd>button{padding:14px 0}.rd .more p{padding:0 0 14px 22px}
+.tel{background:none!important;border-left:2px solid var(--teal);padding:2px 0 2px 16px}
+.tel+.tel{border-left-color:var(--warm)}
+.dy .ic{background:none!important;border-radius:50%}
+.chips{background:rgba(9,18,13,.55);-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent);padding-bottom:18px}
+.chips button{border:0;background:none;color:var(--soft);transition:color .2s,background .2s,box-shadow .2s}
+.seg{background:rgba(12,24,17,.5)}
+.yn button{border-color:rgba(242,236,223,.3)}
+.slot .ring{border-color:rgba(242,236,223,.3)}
+.cap .bar,.prog .bar,.meter .dots i{background:rgba(242,236,223,.1)}
+
+/* From Uiverse.io by alexruix - https://uiverse.io/alexruix/heavy-elephant-39
+   MIT License, Copyright (c) alexruix (Alex Ruiz)
+   用在少數要強調的區塊：漸層細邊加上底下一圈暈光 */
+.aura{--aura:linear-gradient(to left,#F0B07A 0%,#B4FF64 100%);position:relative;z-index:1;padding:1.5px;border-radius:1rem;background:var(--aura)}
+.aura::after{position:absolute;content:"";top:30px;left:0;right:0;z-index:-1;height:100%;width:100%;transform:scale(.8);filter:blur(25px);background:var(--aura);opacity:.5;transition:opacity .5s}
+.aura>*{background:#0B1610;border:0;border-radius:calc(1rem - 1.5px);padding:18px;box-shadow:none}
+.aura>.verdict b,.aura>.rt h3{transition:color 1s}
+.aura:hover::after{opacity:0}
+.aura:hover>.verdict b,.aura:hover>.rt h3{color:var(--warm)}
+.verdict b{color:var(--ink);font-size:1.3rem}
+
+/* From Uiverse.io by 3HugaDa3 - https://uiverse.io/3HugaDa3/sour-bulldog-7
+   MIT License, Copyright (c) 3HugaDa3 (Daniil)
+   套在所有勾選框上，顏色換成螢光綠到暖黃 */
+.ck{position:relative}
+.ck .box{position:relative;width:26px;height:26px;border:2px solid rgba(var(--g),.7);border-radius:8px;transition:all .4s cubic-bezier(.68,-.55,.265,1.55);display:flex;justify-content:center;align-items:center;background:rgba(0,0,0,.2);box-shadow:0 0 15px rgba(var(--g),.3);overflow:hidden}
+.ck .box::before{content:"";position:absolute;width:100%;height:100%;background:linear-gradient(45deg,#B4FF64,#FFD28A);opacity:0;transition:all .4s cubic-bezier(.68,-.55,.265,1.55);transform:scale(0) rotate(-45deg)}
+.ck input:checked+.box::before{opacity:1;transform:scale(1) rotate(0)}
+.ck .box svg{width:0;height:0;stroke:#13210F;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-dashoffset:0;z-index:1;transition:all .4s cubic-bezier(.68,-.55,.265,1.55);filter:drop-shadow(0 0 2px rgba(0,0,0,.5))}
+.ck input:checked+.box svg{width:18px;height:18px;transform:rotate(360deg)}
+.ck input:checked+.box{background:rgba(0,0,0,.2);border-color:rgba(var(--g),.7);animation:ckpulse 1s cubic-bezier(.68,-.55,.265,1.55)}
+@keyframes ckpulse{0%{transform:scale(1);box-shadow:0 0 20px rgba(var(--g),.3)}50%{transform:scale(.9);box-shadow:0 0 30px rgba(var(--g),.3),0 0 50px rgba(var(--g),.3)}100%{transform:scale(1);box-shadow:0 0 20px rgba(var(--g),.3)}}
+.ck .tx{transition:transform .3s}
+.ck::after,.ck::before{content:"";position:absolute;top:50%;width:4px;height:4px;border-radius:50%;background:var(--teal);opacity:0;transition:all .5s}
+.ck::before{left:-10px}.ck::after{right:-10px}
+@media (hover:hover){
+  .ck:hover .box{border-color:var(--teal);transform:scale(1.1);box-shadow:0 0 20px rgba(var(--g),.3),0 0 40px rgba(var(--g),.3),inset 0 0 10px rgba(var(--g),.3)}
+  .ck:hover .tx{transform:translateX(5px)}
+  .ck:hover::before{opacity:1;transform:translateX(-4px);box-shadow:0 0 10px var(--teal)}
+  .ck:hover::after{opacity:1;transform:translateX(4px);box-shadow:0 0 10px var(--teal)}
+}
+
+/* From Uiverse.io by Li-Deheng - https://uiverse.io/Li-Deheng/shy-moth-10
+   MIT License, Copyright (c) Li-Deheng (李德恒)
+   主要按鈕：暖色膠囊，箭頭依序流動、外圈擴散。手機沒有 hover，箭頭改成一直緩緩流動 */
+.gbtn{--color-text:#17240F;--color-background:#F0B07A;--color-background-hover:#FFD28A;--color-outline:rgba(240,176,122,.25);--color-shadow:rgba(0,0,0,.25);cursor:pointer;display:inline-flex;justify-content:center;align-items:center;align-self:flex-start;border:0;border-radius:999px;padding:.6em 1.3em;margin-top:8px;font-family:var(--display);font-weight:700;font-size:1rem;letter-spacing:.12em;color:var(--color-text);background:var(--color-background);box-shadow:0 0 .2em 0 var(--color-background);transition:1s}
+.verdict .gbtn{color:var(--color-text);background:var(--color-background);padding:.6em 1.3em;font-weight:700;margin-top:8px}
+.verdict .gbtn span{opacity:1;font-size:inherit}
+.gbtn:active{transform:scale(.95)}
+.gbtn span{margin-right:.5em;transition:.5s}
+.gbtn svg{height:.8em;fill:var(--color-text);margin-right:-.3em;position:relative;transition:.5s}
+.gbtn svg polygon:nth-child(1){transition:.4s;transform:translateX(-60%)}
+.gbtn svg polygon:nth-child(2){transition:.5s;transform:translateX(-30%)}
+.gbtn:focus-visible{outline:.15em solid var(--color-outline);outline-offset:.2em}
+@media (hover:hover){
+  .gbtn:hover{outline:.1em solid transparent;outline-offset:.2em;box-shadow:0 0 1em 0 var(--color-background);animation:gripple 1s linear infinite,gcolor 1s infinite;transition:.5s}
+  .gbtn:hover span{text-shadow:3px 3px 4px var(--color-shadow)}
+  .gbtn:hover svg{margin-right:.2em;filter:drop-shadow(3px 3px 2px var(--color-shadow))}
+  .gbtn:hover svg polygon:nth-child(1){transform:translateX(0);animation:gfade 1s infinite .6s}
+  .gbtn:hover svg polygon:nth-child(2){transform:translateX(0);animation:gfade 1s infinite .4s}
+  .gbtn:hover svg polygon:nth-child(3){animation:gfade 1s infinite .2s}
+}
+@media (hover:none){
+  .gbtn{animation:gripple 2.4s linear infinite;outline:.1em solid transparent}
+  .gbtn svg{margin-right:0}
+  .gbtn svg polygon:nth-child(1){transform:none;animation:gfade 1.6s infinite .6s}
+  .gbtn svg polygon:nth-child(2){transform:none;animation:gfade 1.6s infinite .4s}
+  .gbtn svg polygon:nth-child(3){animation:gfade 1.6s infinite .2s}
+}
+@keyframes gfade{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes gcolor{0%,100%{background:var(--color-background)}50%{background:var(--color-background-hover)}}
+@keyframes gripple{0%{outline:0 solid transparent;outline-offset:-.1em}50%{outline:.2em solid var(--color-outline);outline-offset:.2em}100%{outline:.4em solid transparent;outline-offset:.4em}}
+
+@media (min-width:640px){.h{font-size:2rem}}
+@media (min-width:960px){
+  .tabs{top:18px;bottom:auto;left:50%;right:auto;transform:translateX(-50%);width:min(1080px,calc(100% - 48px));display:flex;align-items:center;justify-content:center;gap:4px;padding:8px 10px;width:auto}
+  .tabs button{flex-direction:row;gap:8px;padding:9px 18px;border-radius:999px;font-size:.95rem;transition:color .3s,background .3s,box-shadow .3s}
+  .tabs .ic,.tabs button[aria-current="page"] .ic{width:auto;height:auto;background:none;box-shadow:none}
+  .tabs svg{width:18px;height:18px}
+  .tabs button[aria-current="page"]{background:rgba(var(--g),.14);box-shadow:0 0 14px rgba(var(--g),.3),inset 0 0 0 1px rgba(var(--g),.35)}
+  .page{padding-top:112px;padding-bottom:80px;gap:34px}
+  #p-home{padding-top:0}
+  .hero{height:min(94vh,820px)}
+  .hero-in{padding-bottom:56px}
+  .hero .ticket{border-top:0;border-left:1px solid var(--line);padding:4px 0 4px 26px;max-width:380px}
+  .chips{top:-26px}
+  #p-home>.aura,#p-home>.sync{grid-column:2}
+  #p-route>.aura{grid-column:2}
+  .gates{gap:26px}
+}
+</style>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="bk" aria-hidden="true"><i data-k="dining" style="background-image:url(img/dining.jpg)"></i><i data-k="hall" style="background-image:url(img/hall.jpg)"></i><i data-k="room" style="background-image:url(img/room.jpg)"></i></div>
 <script>
 (function(){
 "use strict";
@@ -712,7 +912,7 @@ function paintVerdict(){
   else if(blank){title="還有 "+blank+" 題沒有答案";body="這三題用電話和一張許可證就能解決。答完這裡會告訴你走哪條路。";go="";}
   else{title="全力趕 1 月 15 日";body="三題都過關。接下來是里長會議、會勘、計畫書，照集章卡往下做。";go="a";}
   v.appendChild(el("b",null,title));v.appendChild(el("span",null,body));
-  if(go){var b=el("button","gbtn");b.type="button";b.appendChild(el("span",null,go==="a"?"看趕件時程":"看備案時程"));b.insertAdjacentHTML("beforeend",'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg>');b.addEventListener("click",function(){setPlan(go);show("time");});v.appendChild(b);if(!planTouched)setPlan(go,true);}
+  if(go){var b=el("button","gbtn");b.type="button";b.appendChild(el("span",null,go==="a"?"看趕件時程":"看備案時程"));b.insertAdjacentHTML("beforeend",'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 43" aria-hidden="true"><polygon points="39.58,4.46 44.11,0 66,21.5 44.11,43 39.58,38.54 56.94,21.5"/><polygon points="19.79,4.46 24.32,0 46.21,21.5 24.32,43 19.79,38.54 37.15,21.5"/><polygon points="0,4.46 4.53,0 26.42,21.5 4.53,43 0,38.54 17.36,21.5"/></svg>');b.addEventListener("click",function(){setPlan(go);show("time");});v.appendChild(b);if(!planTouched)setPlan(go,true);}
 }
 
 /* ---------- 路線 ---------- */
@@ -830,14 +1030,23 @@ $("daysLeft").textContent=left>=0?left:"0";
 /* ---------- 分頁 ---------- */
 var TABS=["home","route","time","money","tools"];
 var curTab="home";
-function show(name,fromHash){if(TABS.indexOf(name)<0)name="home";
-  var dir=TABS.indexOf(name)-TABS.indexOf(curTab);curTab=name;
-  TABS.forEach(function(t){var p=$("p-"+t),on=t===name;p.hidden=!on;p.classList.remove("fromR","fromL");if(on&&dir){void p.offsetWidth;p.classList.add(dir>0?"fromR":"fromL");}});
+var ptBusy=null;
+function ptEnd(){if(!ptBusy)return;clearTimeout(ptBusy.t);ptBusy.from.hidden=true;
+  ptBusy.from.classList.remove("pt-scaleDown");ptBusy.to.classList.remove("pt-moveFromRight","pt-moveFromLeft","pt-ontop");ptBusy=null;}
+function show(name,fromHash,instant){if(TABS.indexOf(name)<0)name="home";
+  if(!fromHash){try{history.replaceState(null,"","#"+name);}catch(e){}}
+  if(name===curTab)return;
+  ptEnd();
+  var from=$("p-"+curTab),to=$("p-"+name),dir=TABS.indexOf(name)-TABS.indexOf(curTab);curTab=name;
   document.querySelectorAll(".tabs button").forEach(function(b){if(b.dataset.tab===name)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
-  $("view").scrollTop=0;if(!fromHash){try{history.replaceState(null,"","#"+name);}catch(e){}}}
+  to.hidden=false;to.scrollTop=0;
+  if(instant||(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)){from.hidden=true;return;}
+  from.classList.add("pt-scaleDown");to.classList.add(dir>0?"pt-moveFromRight":"pt-moveFromLeft","pt-ontop");
+  ptBusy={from:from,to:to,t:setTimeout(ptEnd,720)};
+  if(window.__fx)window.__fx.enter(to,dir>0?1:-1);}
 document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.tab);});});
 window.addEventListener("hashchange",function(){show(location.hash.slice(1),true);});
-if(location.hash)show(location.hash.slice(1),true);
+if(location.hash)show(location.hash.slice(1),true,true);
 
 /* ---------- 共用儲存 ---------- */
 if(window.claude&&typeof window.claude.use==="function"){
@@ -854,6 +1063,105 @@ if(window.claude&&typeof window.claude.use==="function"){
         if(!ruleEls[doc.id].querySelector("form"))paintRule(r);});saveLocal();},function(){});
   },function(){});
 }
+})();
+</script>
+<script>
+/* ---------- 森林、螢火蟲與進場特效 ---------- */
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i);};
+var REDUCE=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+var hero=$("hero"),home=$("p-home"),lays=[].slice.call(hero.querySelectorAll(".lay"));
+
+/* 樹的剪影：每次用同一組亂數，尺寸跟著畫面算 */
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function f(n){return Math.round(n*10)/10;}
+function pine(x,base,h,w,r){
+  var top=base-h,n=Math.max(6,Math.round(h/20)),L=[],R=[],i,t,y,dy=h*.92/n,tw=Math.max(1.5,w*.07);
+  for(i=1;i<=n;i++){t=i/n;y=top+h*.92*Math.pow(t,1.06);
+    var a=w*Math.pow(t,.85)*(.72+r()*.5),b=w*Math.pow(t,.85)*(.72+r()*.5);
+    L.push("L"+f(x-a)+" "+f(y+dy*.15*r())+"L"+f(x-a*(.3+r()*.2))+" "+f(y-dy*.3));
+    R.push("L"+f(x+b*(.3+r()*.2))+" "+f(y-dy*.3)+"L"+f(x+b)+" "+f(y+dy*.15*r()));}
+  return "M"+f(x)+" "+f(top)+L.join("")+"L"+f(x-tw)+" "+f(top+h*.92)+"V"+f(base+8)+"H"+f(x+tw)+"V"+f(top+h*.92)+R.reverse().join("")+"Z";
+}
+function ground(W,H,y,amp,r){var d="M0 "+f(y),x;for(x=40;x<=W+40;x+=40)d+="L"+x+" "+f(y-amp*r());return d+"V"+H+"H0Z";}
+var CFG=[null,{base:.6,h0:.13,h1:.25,s0:.8,s1:.8,skip:0},{base:.72,h0:.26,h1:.42,s0:.9,s1:1.3,skip:.08},{base:.86,h0:.44,h1:.68,s0:1.2,s1:2.2,skip:.25}];
+function build(){
+  var W=Math.round(hero.clientWidth*1.1),H=hero.clientHeight;if(!W||!H)return;
+  lays.forEach(function(el){var k=+el.dataset.d,svg=el.querySelector("svg");if(!svg)return;
+    var r=rng(11+k*97),d="",x,h,w;svg.setAttribute("viewBox","0 0 "+W+" "+H);
+    if(k<4){var c=CFG[k];d=ground(W,H,c.base*H,H*.02,r);
+      for(x=-20;x<W+20;){h=H*(c.h0+r()*(c.h1-c.h0));w=h*(.2+r()*.09);if(r()>c.skip)d+=pine(x,c.base*H+4,h,w,r);x+=w*(c.s0+r()*c.s1);}
+    }else{var gy=H*.94;d=ground(W,H,gy,H*.025,r);
+      var spots=W<760?[.03,.97]:[.02,.1,.9,.98];
+      spots.forEach(function(p){h=H*(.9+r()*.3);d+=pine(W*p+(r()-.5)*20,H*1.04,h,h*.2,r);});
+      for(x=0;x<W;x+=8+r()*14){var bh=6+r()*26;d+="M"+f(x)+" "+f(gy+4)+"L"+f(x+(r()-.5)*12)+" "+f(gy-bh)+"L"+f(x+5)+" "+f(gy+4)+"Z";}
+    }
+    svg.querySelector("path").setAttribute("d",d);});
+}
+build();
+var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){build();size();},150);});
+
+/* 視差：捲動和游標 */
+var SF=[.5,.4,.3,.17,.05],PD=[4,8,16,28,46],px=0,py=0,tx=0,ty=0,lastKey="";
+window.addEventListener("pointermove",function(e){if(e.pointerType==="mouse"){tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1;}ptr.x=e.clientX;ptr.y=e.clientY;ptr.on=1;},{passive:true});
+function parallax(){
+  px+=(tx-px)*.06;py+=(ty-py)*.06;
+  var sy=Math.min(home.scrollTop,hero.offsetHeight),key=sy+"|"+px.toFixed(3)+"|"+py.toFixed(3);
+  if(key===lastKey)return;lastKey=key;
+  lays.forEach(function(el){var k=+el.dataset.d;el.style.transform="translate3d("+(-px*PD[k]).toFixed(2)+"px,"+(sy*SF[k]-py*PD[k]*.3).toFixed(2)+"px,0)";});
+}
+
+/* 螢火蟲 */
+var cv=$("fx"),c=cv.getContext("2d"),DPR=Math.min(window.devicePixelRatio||1,2),VW=0,VH=0,flies=[],sparks=[],wind=0,ptr={x:0,y:0,on:0},TAU=Math.PI*2;
+function sprite(rgb){var s=document.createElement("canvas");s.width=s.height=64;var g=s.getContext("2d"),gr=g.createRadialGradient(32,32,0,32,32,32);
+  gr.addColorStop(0,"rgba(255,255,255,1)");gr.addColorStop(.12,"rgba("+rgb+",.95)");gr.addColorStop(.4,"rgba("+rgb+",.25)");gr.addColorStop(1,"rgba("+rgb+",0)");
+  g.fillStyle=gr;g.fillRect(0,0,64,64);return s;}
+var SP_G=sprite("180,255,100"),SP_W=sprite("255,196,107");
+function size(){VW=innerWidth;VH=innerHeight;cv.width=VW*DPR;cv.height=VH*DPR;
+  var n=Math.max(16,Math.min(54,Math.round(VW*VH/26000)));
+  while(flies.length<n)flies.push({x:Math.random()*VW,y:Math.random()*VH,a:Math.random()*TAU,sp:.15+Math.random()*.4,ph:Math.random()*TAU,bl:.5+Math.random()*1.2,s:9+Math.random()*13,warm:Math.random()<.14});
+  flies.length=n;}
+size();
+function draw(t,dt){
+  c.setTransform(DPR,0,0,DPR,0,0);c.clearRect(0,0,VW,VH);c.globalCompositeOperation="lighter";
+  var i,p,dx,dy,d,vx,vy,al;
+  for(i=0;i<flies.length;i++){p=flies[i];p.a+=(Math.random()-.5)*.25;
+    vx=Math.cos(p.a)*p.sp+wind;vy=Math.sin(p.a)*p.sp-.05;
+    if(ptr.on>.02){dx=ptr.x-p.x;dy=ptr.y-p.y;d=Math.sqrt(dx*dx+dy*dy)||1;if(d<240&&d>24){vx+=dx/d*.5*ptr.on;vy+=dy/d*.5*ptr.on;}}
+    p.x+=vx*dt;p.y+=vy*dt;
+    if(p.x<-20)p.x=VW+20;else if(p.x>VW+20)p.x=-20;if(p.y<-20)p.y=VH+20;else if(p.y>VH+20)p.y=-20;
+    al=Math.max(0,Math.sin(t*.001*p.bl+p.ph));c.globalAlpha=.12+.88*al*al*al;
+    c.drawImage(p.warm?SP_W:SP_G,p.x-p.s/2,p.y-p.s/2,p.s,p.s);}
+  for(i=sparks.length-1;i>=0;i--){p=sparks[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;p.vy=p.vy*.96-.01;p.life-=.018*dt;
+    if(p.life<=0){sparks.splice(i,1);continue;}c.globalAlpha=p.life;c.drawImage(SP_G,p.x-p.s/2,p.y-p.s/2,p.s,p.s);}
+  c.globalAlpha=1;wind*=.95;ptr.on*=.985;
+}
+window.addEventListener("pointerdown",function(e){ptr.x=e.clientX;ptr.y=e.clientY;ptr.on=1;if(REDUCE)return;
+  for(var i=0;i<7;i++){var a=Math.random()*TAU,v=.6+Math.random()*1.6;sparks.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,s:6+Math.random()*8});}},{passive:true});
+var last=0,running=false;
+function loop(t){if(!running)return;var dt=Math.min(3,(t-last)/16.7||1);last=t;parallax();draw(t,dt);requestAnimationFrame(loop);}
+function start(){if(running||REDUCE)return;running=true;last=performance.now();requestAnimationFrame(loop);}
+document.addEventListener("visibilitychange",function(){if(document.hidden)running=false;else start();});
+if(REDUCE){draw(0,0);home.addEventListener("scroll",parallax,{passive:true});}else start();
+
+/* 捲到才浮現 */
+var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){var k=0;es.forEach(function(e){if(!e.isIntersecting)return;
+  e.target.style.transitionDelay=(k++*70)+"ms";e.target.classList.add("on");io.unobserve(e.target);});},{rootMargin:"0px 0px -5% 0px"}):null;
+function arm(page){if(!io)return;page.querySelectorAll(".rv").forEach(function(el){el.classList.remove("on");io.observe(el);});}
+if(io){document.querySelectorAll(".page").forEach(function(pg){[].forEach.call(pg.children,function(el){
+  if(el.matches(".hero,.chips,style"))return;
+  if(el.matches(".tool"))[].forEach.call(el.children,function(k){k.classList.add("rv");});else el.classList.add("rv");});});
+  var cur=document.querySelector(".page:not([hidden])");if(cur)arm(cur);}
+var BG={"p-home":"dining","p-route":"hall","p-time":"room","p-money":"dining","p-tools":"hall"};
+function backdrop(id){document.querySelectorAll("#bk i").forEach(function(i){i.classList.toggle("on",i.dataset.k===BG[id]);});}
+backdrop((document.querySelector(".page:not([hidden])")||home).id);
+window.__fx={enter:function(page,dir){wind=-dir*5;arm(page);backdrop(page.id);}};
+
+/* 倒數數字跑上來 */
+var dl=$("daysLeft"),target=parseInt(dl.textContent,10);
+if(!REDUCE&&target>0){var t0=performance.now();dl.textContent="0";(function tick(now){var k=Math.min(1,(now-t0-700)/900);if(k<0)k=0;
+  dl.textContent=Math.round(target*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick);})(t0);}
 })();
 </script>
 </body>
