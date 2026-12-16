@@ -79,7 +79,7 @@ a{color:var(--teal-d)}
 <section class="page" id="p-home">
   <div class="hero" id="hero">
     <div class="scene" aria-hidden="true">
-      <div class="lay photo" data-d="1"><i style="background-image:url(img/dining.jpg)"></i></div>
+      <div class="lay photo" data-d="1"><i style="background-image:url(img/park.jpg)"></i></div>
       <div class="tint"></div>
       <div class="mist m2"></div>
       <div class="mist m3"></div>
@@ -615,7 +615,7 @@ h1,h2,h3{font-weight:400}
 .scene{position:absolute;inset:0;overflow:hidden;background:#0E261B;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
 .hero-fade{height:100%;background:linear-gradient(rgba(14,38,27,.38),rgba(14,38,27,0) 24%,rgba(14,38,27,.3) 42%,rgba(14,38,27,.84) 66%,rgba(14,38,27,.96))}
 .lay.photo{inset:-6% -5%}
-.lay.photo i{position:absolute;inset:0;background:center/cover no-repeat;animation:heroin 2.4s cubic-bezier(.2,.8,.2,1) both,bkdrift 40s 2.4s ease-in-out infinite alternate}
+.lay.photo i{position:absolute;inset:0;background:52% center/cover no-repeat;animation:heroin 2.4s cubic-bezier(.2,.8,.2,1) both,bkdrift 40s 2.4s ease-in-out infinite alternate}
 @keyframes heroin{from{opacity:0;transform:scale(1.14)}}
 .tint{position:absolute;inset:0;background:radial-gradient(90% 60% at 70% 20%,rgba(255,214,150,.16),transparent 70%)}
 .scene .mist{mix-blend-mode:screen}
@@ -750,7 +750,7 @@ h1,h2,h3{font-weight:400}
 }
 </style>
 <canvas id="fx" aria-hidden="true"></canvas>
-<div id="bk" aria-hidden="true"><i data-k="dining" style="background-image:url(img/dining.jpg)"></i><i data-k="hall" style="background-image:url(img/hall.jpg)"></i><i data-k="room" style="background-image:url(img/room.jpg)"></i></div>
+<div id="bk" aria-hidden="true"><i data-k="park" style="background-image:url(img/park.jpg)"></i><i data-k="walk" style="background-image:url(img/walk.jpg)"></i></div>
 <script>
 (function(){
 "use strict";
@@ -1152,7 +1152,7 @@ if(io){document.querySelectorAll(".page").forEach(function(pg){[].forEach.call(p
   if(el.matches(".hero,.chips,style"))return;
   if(el.matches(".tool"))[].forEach.call(el.children,function(k){k.classList.add("rv");});else el.classList.add("rv");});});
   var cur=document.querySelector(".page:not([hidden])");if(cur)arm(cur);}
-var BG={"p-home":"dining","p-route":"hall","p-time":"room","p-money":"dining","p-tools":"hall"};
+var BG={"p-home":"park","p-route":"walk","p-time":"walk","p-money":"park","p-tools":"walk"};
 function backdrop(id){document.querySelectorAll("#bk i").forEach(function(i){i.classList.toggle("on",i.dataset.k===BG[id]);});}
 backdrop((document.querySelector(".page:not([hidden])")||home).id);
 window.__fx={enter:function(page,dir){wind=-dir*5;arm(page);backdrop(page.id);}};
