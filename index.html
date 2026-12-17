@@ -113,11 +113,41 @@ a{color:var(--teal-d)}
 
 <!-- ========== 路線 ========== -->
 <style>
-.stairs{background:var(--teal-t);border-radius:18px;border:2px solid var(--ink);overflow:hidden}
-.stairs svg{display:block;width:100%;height:auto}
-.stairs .st{cursor:pointer}
-.stairs .st rect{transition:fill .2s}
-#walker{transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
+/* 路線階梯：復古電玩關卡。圖是使用者提供的像素圖，三張建築一律同高（--bh）。字體是俐方體 11 號的子集（OFL） */
+@font-face{font-family:"PxTC";src:url(img/px-font.woff2) format("woff2");font-display:swap}
+.stairs{container-type:inline-size;margin-top:4px}
+.stg{--bh:78px;position:relative;height:calc(var(--bh) + 216px)}
+@supports (width:1cqw){.stg{--bh:min(22cqw,112px)}}
+.stg .hud{position:absolute;left:2px;top:0;font-family:"PxTC",monospace;font-size:12px;letter-spacing:.08em;color:rgb(180,255,100);text-shadow:1px 1px 0 #0a140e}
+.stg .stars{position:absolute;left:0;top:0;width:2px;height:2px;color:#eaf7d0;box-shadow:18cqw 26px,44cqw 8px,58cqw 40px,8cqw 70px,30cqw 52px,90cqw 12px,74cqw 4px;animation:pxTw 1.8s steps(2) infinite}
+.stg .stars.b{color:#6f9a80;box-shadow:10cqw 14px,26cqw 34px,52cqw 20px,66cqw 30px,38cqw 78px,84cqw 26px,4cqw 44px;animation-delay:.9s}
+.stg .st{position:absolute;bottom:0;width:33.334%;height:var(--ph);border:0;padding:0;margin:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stg .st[data-r="0"]{left:0;--ph:84px}.stg .st[data-r="1"]{left:33.333%;--ph:132px}.stg .st[data-r="2"]{left:66.666%;--ph:180px}
+.stg .gr{position:absolute;inset:0;background:url(img/px-dirt.png) 0 0/32px 32px;image-rendering:pixelated;box-shadow:inset 2px 0 #0a140e,inset -2px 0 #0a140e;-webkit-mask:linear-gradient(#000 calc(100% - 26px),transparent);mask:linear-gradient(#000 calc(100% - 26px),transparent)}
+.stg .gt{position:absolute;left:0;right:0;top:-2px;height:14px;background:url(img/px-grass.png) 0 0/12px 14px repeat-x;image-rendering:pixelated}
+.stg .st.on .gt{background-image:url(img/px-grass-on.png);filter:drop-shadow(0 0 6px rgba(180,255,100,.55))}
+.stg .bd{position:absolute;left:50%;bottom:calc(100% - 3px);height:var(--bh);width:auto;max-width:none;transform:translateX(-50%);transform-origin:50% 100%;filter:brightness(.5) saturate(.6);transition:filter .3s}
+.stg .st.on .bd{filter:drop-shadow(0 0 10px rgba(255,215,140,.35));animation:bdPop .5s steps(6),bdIdle 1.4s steps(1) .5s infinite}
+.stg .nm{position:absolute;left:0;right:0;top:20px;text-align:center;font-family:"PxTC",var(--display);font-size:24px;line-height:26px;color:#cdbfa6;text-shadow:2px 2px 0 #0a140e}
+.stg .st.on .nm{color:#fff6e4}
+.stg .st:focus-visible{outline:2px solid rgb(180,255,100);outline-offset:2px}
+.stg .ht{position:absolute;left:50%;bottom:calc(100% + var(--bh)*.55);width:2px;height:2px;color:#ff7a8a;opacity:0;box-shadow:2px 0,4px 0,8px 0,10px 0,0 2px,2px 2px,4px 2px,6px 2px,8px 2px,10px 2px,12px 2px,0 4px,2px 4px,4px 4px,6px 4px,8px 4px,10px 4px,12px 4px,2px 6px,4px 6px,6px 6px,8px 6px,10px 6px,4px 8px,6px 8px,8px 8px,6px 10px}
+.stg .st.on .ht{animation:pxRise 2.6s steps(8) infinite}
+.stg .st.on .ht.b{margin-left:26px;animation-delay:1.3s}
+.stg .st.on .ht{margin-left:-34px}
+#walker{--i:1;--wb:130px;position:absolute;left:calc(var(--i)*33.333% + .5%);bottom:var(--wb);height:calc(var(--bh)*.96);z-index:3;pointer-events:none;transition:left .48s steps(8),bottom .48s steps(8)}
+#walker .fl{display:block;height:100%}#walker.flip .fl{transform:scaleX(-1)}
+#walker img{display:block;height:100%;width:auto;max-width:none;transform-origin:50% 100%;animation:wkIdle .9s steps(1) infinite}
+#walker.hop img{animation:wkHop .5s steps(8)}
+#walker .cur{position:absolute;left:50%;bottom:calc(100% + 6px);margin-left:-7px;width:14px;height:8px;background:rgb(180,255,100);clip-path:polygon(0 0,100% 0,100% 25%,86% 25%,86% 50%,72% 50%,72% 75%,58% 75%,58% 100%,42% 100%,42% 75%,28% 75%,28% 50%,14% 50%,14% 25%,0 25%);animation:pxBob .7s steps(1) infinite}
+@keyframes wkIdle{0%,49.9%{transform:none}50%,100%{transform:translateY(-2px) scaleY(1.02)}}
+@keyframes wkHop{0%{transform:scale(1.1,.88)}15%{transform:translateY(-22px) scale(.94,1.08)}50%{transform:translateY(-40px)}85%{transform:translateY(-16px) scale(.96,1.05)}100%{transform:scale(1.12,.86)}}
+@keyframes bdPop{0%{transform:translateX(-50%)}30%{transform:translateX(-50%) scale(1.08,.9)}60%{transform:translateX(-50%) scale(.95,1.08)}100%{transform:translateX(-50%)}}
+@keyframes bdIdle{0%,49.9%{transform:translateX(-50%)}50%,100%{transform:translateX(-50%) translateY(-2px)}}
+@keyframes pxBob{0%,49.9%{transform:none}50%,100%{transform:translateY(-3px)}}
+@keyframes pxTw{0%,49.9%{opacity:1}50%,100%{opacity:.25}}
+@keyframes pxRise{0%{opacity:0;transform:none}15%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}
+@media (prefers-reduced-motion:reduce){.stg *,#walker{animation:none!important;transition:none!important}}
 .rt h3{font-size:1.35rem}
 .rt .tag{display:inline-block;background:var(--yolk);border-radius:999px;padding:1px 12px;font-size:.82rem;font-weight:700;margin-bottom:6px}
 .rt ul{margin:8px 0 0;padding-left:1.2em}
@@ -138,16 +168,14 @@ a{color:var(--teal-d)}
 <section class="page" id="p-route" hidden>
   <h2 class="h">三條路，一階一階往上</h2>
   <p class="sub">點階梯看每一階在做什麼。</p>
-  <div class="stairs">
-    <svg viewBox="0 0 390 210" role="group" aria-label="三階路線">
-      <g fill="#10241A"><path d="M10 150l20-70 20 70zM300 62l16-48 16 48zM150 106l14-44 14 44z"/></g>
-      <g class="st" data-r="0" tabindex="0" role="button" aria-label="第一階 社區共餐"><rect x="1" y="150" width="129" height="62" fill="#132A1D" stroke="#2F5540" stroke-width="2"/><text x="65" y="187" text-anchor="middle" font-family="LXGW WenKai TC,serif" font-size="17" fill="#E6F3E4">社區共餐</text></g>
-      <g class="st" data-r="1" tabindex="0" role="button" aria-label="第二階 關懷據點"><rect x="130" y="106" width="130" height="106" fill="#132A1D" stroke="#2F5540" stroke-width="2"/><text x="195" y="150" text-anchor="middle" font-family="LXGW WenKai TC,serif" font-size="17" fill="#E6F3E4">關懷據點</text></g>
-      <g class="st" data-r="2" tabindex="0" role="button" aria-label="第三階 C 級巷弄長照站"><rect x="260" y="62" width="129" height="150" fill="#132A1D" stroke="#2F5540" stroke-width="2"/><text x="325" y="112" text-anchor="middle" font-family="LXGW WenKai TC,serif" font-size="17" fill="#E6F3E4">C 級長照站</text></g>
-      <g id="walker"><circle cy="-16" r="26" fill="#FFC46B" opacity=".14"/><circle cy="-16" r="14" fill="#FFC46B" opacity=".3"/><circle cy="-16" r="6" fill="#FFE3AE"/></g>
-      <g><path d="M372 62V28" stroke="#B4FF64" stroke-width="2.5"/><path d="M372 28l-22 8 22 8z" fill="#B4FF64"/></g>
-    </svg>
-  </div>
+  <div class="stairs"><div class="stg" role="group" aria-label="三階路線">
+    <i class="stars" aria-hidden="true"></i><i class="stars b" aria-hidden="true"></i>
+    <div class="hud" aria-hidden="true">STAGE <span id="stN">2</span>/3</div>
+    <button type="button" class="st" data-r="0" aria-label="第一階 社區共餐"><span class="gr"></span><span class="gt"></span><img class="bd" src="img/st1.webp" alt="" width="452" height="330"><i class="ht"></i><i class="ht b"></i><span class="nm">社區<br>共餐</span></button>
+    <button type="button" class="st" data-r="1" aria-label="第二階 關懷據點"><span class="gr"></span><span class="gt"></span><img class="bd" src="img/st2.webp" alt="" width="428" height="330"><i class="ht"></i><i class="ht b"></i><span class="nm">關懷<br>據點</span></button>
+    <button type="button" class="st" data-r="2" aria-label="第三階 C 級巷弄長照站"><span class="gr"></span><span class="gt"></span><img class="bd" src="img/st3.webp" alt="" width="411" height="330"><i class="ht"></i><i class="ht b"></i><span class="nm">C 級<br>長照站</span></button>
+    <div id="walker" aria-hidden="true"><i class="cur"></i><span class="fl"><img src="img/sprite.webp" alt="" width="127" height="260"></span></div>
+  </div></div>
   <div class="aura"><div class="card rt" id="routeBox"></div></div>
   <div class="note"><b>老闆說的「C 據點」多半是第三階。</b>它不能直接申請，要先把第二階做起來，所以這半年的目標是第二階。</div>
 
@@ -915,11 +943,14 @@ function paintVerdict(){
 }
 
 /* ---------- 路線 ---------- */
-var walker=$("walker"),WPOS=[[65,150],[195,106],[325,62]],curRoute=1;
+var walker=$("walker"),WB=[82,130,178],curRoute=1,prevRoute=1;
+walker.addEventListener("animationend",function(e){if(e.animationName==="wkHop")walker.classList.remove("hop");});
 function paintRoute(){
   var r=ROUTES[curRoute],box=$("routeBox");box.textContent="";
-  walker.style.transform="translate("+WPOS[curRoute][0]+"px,"+WPOS[curRoute][1]+"px)";
-  document.querySelectorAll(".stairs .st").forEach(function(g,i){var r=g.querySelector("rect");r.setAttribute("fill",i===curRoute?"rgba(180,255,100,.18)":"#132A1D");r.setAttribute("stroke",i===curRoute?"#B4FF64":"#2F5540");});
+  walker.style.setProperty("--i",curRoute);walker.style.setProperty("--wb",WB[curRoute]+"px");
+  if(curRoute!==prevRoute){walker.classList.toggle("flip",curRoute<prevRoute);walker.classList.remove("hop");void walker.offsetWidth;walker.classList.add("hop");prevRoute=curRoute;}
+  $("stN").textContent=curRoute+1;
+  document.querySelectorAll(".stairs .st").forEach(function(g,i){g.classList.toggle("on",i===curRoute);g.setAttribute("aria-pressed",i===curRoute);});
   box.appendChild(el("span","tag",r.tag));box.appendChild(el("h3",null,r.h));
   var ul=el("ul");r.li.forEach(function(x){ul.appendChild(el("li",null,x));});box.appendChild(ul);
   var ms=el("div","meters");["行政負擔","志工需求","政府補助"].forEach(function(n,i){
@@ -929,7 +960,7 @@ function paintRoute(){
 }
 document.querySelectorAll(".stairs .st").forEach(function(g){
   function pick(){curRoute=+g.dataset.r;paintRoute();}
-  g.addEventListener("click",pick);g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick();}});
+  g.addEventListener("click",pick);
 });
 paintRoute();
 
