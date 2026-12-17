@@ -49,10 +49,6 @@ a{color:var(--teal-d)}
 .slot.done .seal{transform:rotate(-14deg) scale(1);opacity:.92}
 .slot.thunk .seal{animation:thunk .45s cubic-bezier(.2,1.6,.4,1)}
 @keyframes thunk{0%{transform:rotate(-30deg) scale(2.2);opacity:0}60%{opacity:1}100%{transform:rotate(-14deg) scale(1);opacity:.92}}
-/* 過關章不放字，只放一個勾（使用者 2026-12-17 要求拿掉「清談送辦升」） */
-.slot .seal::after{content:"";width:34%;height:18%;border-left:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(-45deg) translate(8%,-30%);border-radius:1px}
-.slot .seal{transform:scale(0)}.slot.done .seal{transform:none}
-@keyframes thunk{0%{transform:scale(2.2);opacity:0}60%{opacity:1}100%{transform:none;opacity:.92}}
 .stage{margin-top:14px;border-top:2px dashed var(--line);padding-top:12px}
 .stage h3{font-size:1.15rem}
 .stage p{color:var(--soft);font-size:.92rem;margin:2px 0 6px}
@@ -782,6 +778,48 @@ h1,h2,h3{font-weight:400}
   #p-route>.aura{grid-column:2}
   .gates{gap:26px}
 }
+
+/* 集章卡五關：復古電玩的關卡格（使用者 2026-12-17 要求）。缺角方塊、立體邊、像素數字（俐方體 11 號子集，OFL），過關變金色加像素勾 */
+@font-face{font-family:"PxNum";src:url(img/px-font.woff2) format("woff2");font-display:swap}
+.stamps{gap:14px 6px;padding-top:18px}
+.slot .ring{--b:#3d6b4f;--f:#16301f;width:calc(100% - 8px);margin:4px;border:0!important;border-radius:0;background:var(--f);color:#7f9a88;font-family:"PxNum",var(--display);font-size:24px;line-height:1;
+  box-shadow:0 -4px var(--b),0 4px var(--b),-4px 0 var(--b),4px 0 var(--b),inset 4px 4px rgba(255,255,255,.1),inset -4px -4px rgba(0,0,0,.35)}
+.slot:not(:last-child) .ring::after{content:"";position:absolute;left:calc(100% + 6px);top:calc(50% - 2px);width:6px;height:4px;background:#3d6b4f}
+.slot[aria-pressed="true"] .ring{--b:rgb(180,255,100);--f:#1f4a2c;color:#eaffc8;background:var(--f);animation:pxBlink 1s steps(1) infinite}
+.slot[aria-pressed="true"] .ring::before{content:"";position:absolute;left:calc(50% - 7px);top:-18px;width:14px;height:8px;background:rgb(180,255,100);clip-path:polygon(0 0,100% 0,100% 25%,86% 25%,86% 50%,72% 50%,72% 75%,58% 75%,58% 100%,42% 100%,42% 75%,28% 75%,28% 50%,14% 50%,14% 25%,0 25%);animation:pxBob .7s steps(1) infinite}
+.slot .seal{inset:0;border:0;border-radius:0;background:#F0B07A;box-shadow:inset 4px 4px #FFD79A,inset -4px -4px #C97F4E;transform:scale(0);opacity:0}
+.slot .seal::after{content:"";position:absolute;left:calc(50% - 12px);top:calc(50% - 11px);width:3px;height:3px;color:#4a2a14;box-shadow:0px 9px,0px 12px,3px 12px,3px 15px,6px 15px,6px 18px,9px 12px,9px 15px,12px 9px,12px 12px,15px 6px,15px 9px,18px 3px,18px 6px,21px 0px,21px 3px}
+.slot.done .ring{--b:#FFD79A}
+.slot.done .seal{transform:none;opacity:1}
+.slot.thunk .seal{animation:pxThunk .4s steps(4)}
+@keyframes pxThunk{0%{transform:scale(1.6);opacity:0}50%{transform:scale(.85);opacity:1}100%{transform:none;opacity:1}}
+@keyframes pxBlink{0%,49.9%{box-shadow:0 -4px var(--b),0 4px var(--b),-4px 0 var(--b),4px 0 var(--b),inset 4px 4px rgba(255,255,255,.1),inset -4px -4px rgba(0,0,0,.35),0 0 18px rgba(180,255,100,.45)}50%,100%{box-shadow:0 -4px var(--b),0 4px var(--b),-4px 0 var(--b),4px 0 var(--b),inset 4px 4px rgba(255,255,255,.1),inset -4px -4px rgba(0,0,0,.35),0 0 6px rgba(180,255,100,.2)}}
+@keyframes pxBob{0%,49.9%{transform:none}50%,100%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.slot .ring,.slot .ring::before,.slot .seal{animation:none!important}}
+
+/* 全站按鈕：微光復古風（使用者 2026-12-17 要求）。缺角方框用四向 box-shadow 做，--b 邊色、--f 底色、--glow 微光 */
+.yn button,.chips button,.rule .ed,.gbtn,.seg,.seg button,.tabs,.tabs button,.tabs .ic{border-radius:0!important}
+.yn button,.chips button,.rule .ed,.gbtn,.seg,.tabs{--b:#3d6b4f;--f:rgba(22,48,31,.88);--glow:0 0 0 rgba(0,0,0,0);border:0!important;
+  box-shadow:0 -3px var(--b),0 3px var(--b),-3px 0 var(--b),3px 0 var(--b),inset 3px 3px rgba(255,255,255,.09),inset -3px -3px rgba(0,0,0,.32),var(--glow)!important}
+.yn button,.chips button,.rule .ed{background:var(--f)!important;color:#d9e6d6;transition:none!important}
+.yn{gap:14px;padding:3px}
+.chips{gap:14px}.chips button{margin:3px 0;padding:6px 14px}.chips button:first-child{margin-left:3px}
+.rule .ed{margin:3px}
+.yn button:active,.chips button:active,.rule .ed:active,.gbtn:active{transform:translateY(2px)!important;box-shadow:0 -3px var(--b),0 3px var(--b),-3px 0 var(--b),3px 0 var(--b),inset -3px -3px rgba(255,255,255,.09),inset 3px 3px rgba(0,0,0,.32),var(--glow)!important}
+.yn button[aria-pressed="true"].y,.chips button[aria-pressed="true"]{--b:rgb(180,255,100);--f:#1f4a2c;--glow:0 0 16px rgba(180,255,100,.45);color:#eaffc8!important}
+.yn button[aria-pressed="true"].n{--b:#FF9B73;--f:#4a2a1c;--glow:0 0 16px rgba(255,155,115,.45);color:#ffe0d2!important}
+.gbtn{--b:#FFD79A;--glow:0 0 18px rgba(240,176,122,.5);margin:11px 3px 3px!important;outline:0!important;animation:pxGlow 1.2s steps(1) infinite!important}
+@keyframes pxGlow{0%,49.9%{--glow:0 0 18px rgba(240,176,122,.5)}50%,100%{--glow:0 0 8px rgba(240,176,122,.25)}}
+.seg{--f:rgba(12,24,17,.6);padding:3px;margin:3px}
+.seg button[aria-pressed="true"]{color:#eaffc8}
+.seg::before{border-radius:0!important;border:0!important;background:#1f4a2c!important;box-shadow:0 -2px rgb(180,255,100),0 2px rgb(180,255,100),-2px 0 rgb(180,255,100),2px 0 rgb(180,255,100),0 0 14px rgba(180,255,100,.45)!important;top:5px!important;bottom:5px!important;left:5px!important;width:calc(50% - 7px)!important}
+.tabs{--b:rgba(180,255,100,.35);box-shadow:0 -3px var(--b),0 3px var(--b),-3px 0 var(--b),3px 0 var(--b),0 12px 40px rgba(0,0,0,.45)!important}
+.tabs button[aria-current="page"] .ic{--b:rgb(180,255,100);background:#1f4a2c!important;box-shadow:0 -2px var(--b),0 2px var(--b),-2px 0 var(--b),2px 0 var(--b),0 0 14px rgba(180,255,100,.45)!important}
+@media (min-width:960px){
+  .tabs button[aria-current="page"] .ic{background:none!important;box-shadow:none!important}
+  .tabs button[aria-current="page"]{--b:rgb(180,255,100);background:#1f4a2c!important;box-shadow:0 -2px var(--b),0 2px var(--b),-2px 0 var(--b),2px 0 var(--b),0 0 14px rgba(180,255,100,.45)!important}
+}
+@media (prefers-reduced-motion:reduce){.gbtn{animation:none!important}}
 </style>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="bk" aria-hidden="true"><i data-k="park" style="background-image:url(img/park.jpg)"></i><i data-k="walk" style="background-image:url(img/walk.jpg)"></i></div>
