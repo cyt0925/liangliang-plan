@@ -845,6 +845,11 @@ h1,h2,h3{font-weight:400}
 .sl input[type=range]:active::-webkit-slider-thumb{background:#2c6a3c;box-shadow:0 0 0 2px #DFFFB0,inset 2px 2px rgba(255,255,255,.14),inset -2px -2px rgba(0,0,0,.3),0 0 18px rgba(180,255,100,.7)}
 .sl input[type=range]:active::-moz-range-thumb{background:#2c6a3c;box-shadow:0 0 0 2px #DFFFB0,0 0 18px rgba(180,255,100,.7)}
 .sl input[type=range]:focus-visible{outline:2px solid rgb(180,255,100);outline-offset:3px;border-radius:6px}
+
+/* 輸入框：微光復古風的方框，點進去亮邊加微光 */
+input[type=number],input[type=text],input[type=date],textarea{-webkit-appearance:none;appearance:none;border:0!important;border-radius:7px!important;background:rgba(12,24,17,.75)!important;color:var(--ink)!important;padding:9px 11px!important;margin:2px;width:calc(100% - 4px);box-sizing:border-box;font:inherit;box-shadow:0 0 0 2px #3d6b4f,inset 2px 2px rgba(0,0,0,.3),inset -2px -2px rgba(255,255,255,.05)!important;outline:0!important;color-scheme:dark}
+input[type=number]:focus,input[type=text]:focus,input[type=date]:focus,textarea:focus{box-shadow:0 0 0 2px rgb(180,255,100),inset 2px 2px rgba(0,0,0,.3),0 0 14px rgba(180,255,100,.4)!important}
+input[type=number]{font-family:var(--display);font-size:1.05rem}
 </style>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="bk" aria-hidden="true"><i data-k="park" style="background-image:url(img/park.jpg)"></i><i data-k="walk" style="background-image:url(img/walk.jpg)"></i></div>
