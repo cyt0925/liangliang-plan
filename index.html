@@ -49,6 +49,10 @@ a{color:var(--teal-d)}
 .slot.done .seal{transform:rotate(-14deg) scale(1);opacity:.92}
 .slot.thunk .seal{animation:thunk .45s cubic-bezier(.2,1.6,.4,1)}
 @keyframes thunk{0%{transform:rotate(-30deg) scale(2.2);opacity:0}60%{opacity:1}100%{transform:rotate(-14deg) scale(1);opacity:.92}}
+/* 過關章不放字，只放一個勾（使用者 2026-12-17 要求拿掉「清談送辦升」） */
+.slot .seal::after{content:"";width:34%;height:18%;border-left:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(-45deg) translate(8%,-30%);border-radius:1px}
+.slot .seal{transform:scale(0)}.slot.done .seal{transform:none}
+@keyframes thunk{0%{transform:scale(2.2);opacity:0}60%{opacity:1}100%{transform:none;opacity:.92}}
 .stage{margin-top:14px;border-top:2px dashed var(--line);padding-top:12px}
 .stage h3{font-size:1.15rem}
 .stage p{color:var(--soft);font-size:.92rem;margin:2px 0 6px}
@@ -907,7 +911,7 @@ function stageDone(s){return s.t.every(function(id){return state.checks[id];});}
 var curStage=0,prevDone=STAGES.map(stageDone),slots=[];
 STAGES.forEach(function(s,i){
   var b=el("button","slot");b.type="button";
-  var r=el("span","ring",String(i+1));r.appendChild(el("span","seal",s.seal));
+  var r=el("span","ring",String(i+1));r.appendChild(el("span","seal"));
   b.appendChild(r);b.appendChild(el("span",null,s.n));
   b.addEventListener("click",function(){curStage=i;paintStage();});
   slots.push(b);$("stamps").appendChild(b);
