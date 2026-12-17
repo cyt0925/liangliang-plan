@@ -113,41 +113,44 @@ a{color:var(--teal-d)}
 
 <!-- ========== 路線 ========== -->
 <style>
-/* 路線階梯：復古電玩關卡。圖是使用者提供的像素圖，三張建築一律同高（--bh）。字體是俐方體 11 號的子集（OFL） */
-@font-face{font-family:"PxTC";src:url(img/px-font.woff2) format("woff2");font-display:swap}
+/* 路線階梯：玻璃梯田。小精靈和三張建築是使用者提供的像素圖，三張建築一律同高（--bh） */
 .stairs{container-type:inline-size;margin-top:4px}
-.stg{--bh:78px;position:relative;height:calc(var(--bh) + 216px)}
-@supports (width:1cqw){.stg{--bh:min(22cqw,112px)}}
-.stg .hud{position:absolute;left:2px;top:0;font-family:"PxTC",monospace;font-size:12px;letter-spacing:.08em;color:rgb(180,255,100);text-shadow:1px 1px 0 #0a140e}
-.stg .stars{position:absolute;left:0;top:0;width:2px;height:2px;color:#eaf7d0;box-shadow:18cqw 26px,44cqw 8px,58cqw 40px,8cqw 70px,30cqw 52px,90cqw 12px,74cqw 4px;animation:pxTw 1.8s steps(2) infinite}
-.stg .stars.b{color:#6f9a80;box-shadow:10cqw 14px,26cqw 34px,52cqw 20px,66cqw 30px,38cqw 78px,84cqw 26px,4cqw 44px;animation-delay:.9s}
-.stg .st{position:absolute;bottom:0;width:33.334%;height:var(--ph);border:0;padding:0;margin:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.stg .st[data-r="0"]{left:0;--ph:84px}.stg .st[data-r="1"]{left:33.333%;--ph:132px}.stg .st[data-r="2"]{left:66.666%;--ph:180px}
-.stg .gr{position:absolute;inset:0;background:url(img/px-dirt.png) 0 0/32px 32px;image-rendering:pixelated;box-shadow:inset 2px 0 #0a140e,inset -2px 0 #0a140e;-webkit-mask:linear-gradient(#000 calc(100% - 26px),transparent);mask:linear-gradient(#000 calc(100% - 26px),transparent)}
-.stg .gt{position:absolute;left:0;right:0;top:-2px;height:14px;background:url(img/px-grass.png) 0 0/12px 14px repeat-x;image-rendering:pixelated}
-.stg .st.on .gt{background-image:url(img/px-grass-on.png);filter:drop-shadow(0 0 6px rgba(180,255,100,.55))}
-.stg .bd{position:absolute;left:50%;bottom:calc(100% - 3px);height:var(--bh);width:auto;max-width:none;transform:translateX(-50%);transform-origin:50% 100%;filter:brightness(.5) saturate(.6);transition:filter .3s}
-.stg .st.on .bd{filter:drop-shadow(0 0 10px rgba(255,215,140,.35));animation:bdPop .5s steps(6),bdIdle 1.4s steps(1) .5s infinite}
-.stg .nm{position:absolute;left:0;right:0;top:20px;text-align:center;font-family:"PxTC",var(--display);font-size:24px;line-height:26px;color:#cdbfa6;text-shadow:2px 2px 0 #0a140e}
-.stg .st.on .nm{color:#fff6e4}
+.stg{--bh:58px;position:relative;height:calc(var(--bh) + 204px)}
+@supports (width:1cqw){.stg{--bh:min(15.5cqw,88px)}}
+.stg .st{position:absolute;bottom:0;width:31.5%;height:var(--ph);border:0;padding:0;margin:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stg .st[data-r="0"]{left:0;--ph:84px}.stg .st[data-r="1"]{left:34.25%;--ph:132px}.stg .st[data-r="2"]{left:68.5%;--ph:180px}
+.stg .gr{position:absolute;inset:0;border-radius:12px 12px 0 0;overflow:hidden;background:linear-gradient(rgba(64,128,98,.78),rgba(30,74,54,.55) 50%,rgba(20,51,37,0));transition:background .3s}
+.stg .gr::after{content:"";position:absolute;inset:58px 8px 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14'%3E%3Cpath d='M0 7c20-7 40 6 60 0s40-5 60 0' fill='none' stroke='%23F2ECDF' stroke-width='1'/%3E%3C/svg%3E") 0 0/120px 14px;opacity:.12;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
+.stg .st.on .gr{background:linear-gradient(rgba(180,255,100,.55),rgba(95,168,96,.34) 45%,rgba(20,51,37,0))}
+.stg .gt{position:absolute;left:8px;right:8px;top:0;height:2px;border-radius:1px;background:linear-gradient(90deg,rgba(242,236,223,0),rgba(242,236,223,.55),rgba(242,236,223,0))}
+.stg .st.on .gt{background:linear-gradient(90deg,rgba(180,255,100,.2),#DFFFB0,rgba(180,255,100,.2));box-shadow:0 0 12px rgba(180,255,100,.6)}
+.stg .nu{position:absolute;right:10px;bottom:2px;font-family:var(--display);font-size:64px;line-height:1;color:var(--ink);opacity:.1}
+.stg .st.on .nu{color:rgb(180,255,100);opacity:.24}
+.stg .tg{position:absolute;left:12px;top:15px;font-size:10px;letter-spacing:.22em;color:var(--soft)}
+.stg .st.on .tg{color:rgb(180,255,100)}
+.stg .nm{position:absolute;left:12px;top:31px;font-family:var(--display);font-size:17px;line-height:1.3;color:#D5DDCF;white-space:nowrap}
+.stg .st.on .nm{color:#FFF6E4}
 .stg .st:focus-visible{outline:2px solid rgb(180,255,100);outline-offset:2px}
-.stg .ht{position:absolute;left:50%;bottom:calc(100% + var(--bh)*.55);width:2px;height:2px;color:#ff7a8a;opacity:0;box-shadow:2px 0,4px 0,8px 0,10px 0,0 2px,2px 2px,4px 2px,6px 2px,8px 2px,10px 2px,12px 2px,0 4px,2px 4px,4px 4px,6px 4px,8px 4px,10px 4px,12px 4px,2px 6px,4px 6px,6px 6px,8px 6px,10px 6px,4px 8px,6px 8px,8px 8px,6px 10px}
+.stg .bd{position:absolute;right:3%;bottom:calc(100% - 3px);height:var(--bh);width:auto;max-width:none;transform-origin:50% 100%;filter:brightness(.5) saturate(.6);transition:filter .3s}
+.stg .st.on .bd{filter:drop-shadow(0 0 10px rgba(255,215,140,.35));animation:bdPop .5s steps(6),bdIdle 1.4s steps(1) .5s infinite}
+.stg .ht{position:absolute;right:calc(3% + var(--bh)*.62);bottom:calc(100% + var(--bh)*.7);width:2px;height:2px;color:#ff7a8a;opacity:0;box-shadow:2px 0,4px 0,8px 0,10px 0,0 2px,2px 2px,4px 2px,6px 2px,8px 2px,10px 2px,12px 2px,0 4px,2px 4px,4px 4px,6px 4px,8px 4px,10px 4px,12px 4px,2px 6px,4px 6px,6px 6px,8px 6px,10px 6px,4px 8px,6px 8px,8px 8px,6px 10px}
 .stg .st.on .ht{animation:pxRise 2.6s steps(8) infinite}
-.stg .st.on .ht.b{margin-left:26px;animation-delay:1.3s}
-.stg .st.on .ht{margin-left:-34px}
-#walker{--i:1;--wb:130px;position:absolute;left:calc(var(--i)*33.333% + .5%);bottom:var(--wb);height:calc(var(--bh)*.96);z-index:3;pointer-events:none;transition:left .48s steps(8),bottom .48s steps(8)}
-#walker .fl{display:block;height:100%}#walker.flip .fl{transform:scaleX(-1)}
+.stg .ht.b{right:calc(3% + var(--bh)*.1)}.stg .st.on .ht.b{animation-delay:1.3s}
+.stg .arc{position:absolute;width:34.25%;height:48px;border:0 dotted rgba(242,236,223,.3);border-top-width:2px;border-radius:100% 0 0 0;pointer-events:none;transition:border-color .4s}
+.stg .arc.a1{left:5%;bottom:calc(84px + var(--bh)*.45)}.stg .arc.a2{left:39.25%;bottom:calc(132px + var(--bh)*.45)}
+.stg .arc.lit{border-color:rgba(255,215,154,.85)}
+#walker{--i:1;--wb:130px;position:absolute;left:calc(var(--i)*34.25% + 1%);bottom:var(--wb);height:var(--bh);z-index:3;pointer-events:none;transition:left .48s steps(8),bottom .48s steps(8)}
+#walker::before{content:"";position:absolute;left:50%;top:50%;width:calc(var(--bh)*1.5);height:calc(var(--bh)*1.5);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(rgba(255,215,154,.8),rgba(240,176,122,.3) 45%,rgba(240,176,122,0) 70%);animation:wkGlow 2.4s ease-in-out infinite}
+#walker .fl{display:block;height:100%;position:relative}#walker.flip .fl{transform:scaleX(-1)}
 #walker img{display:block;height:100%;width:auto;max-width:none;transform-origin:50% 100%;animation:wkIdle .9s steps(1) infinite}
 #walker.hop img{animation:wkHop .5s steps(8)}
-#walker .cur{position:absolute;left:50%;bottom:calc(100% + 6px);margin-left:-7px;width:14px;height:8px;background:rgb(180,255,100);clip-path:polygon(0 0,100% 0,100% 25%,86% 25%,86% 50%,72% 50%,72% 75%,58% 75%,58% 100%,42% 100%,42% 75%,28% 75%,28% 50%,14% 50%,14% 25%,0 25%);animation:pxBob .7s steps(1) infinite}
 @keyframes wkIdle{0%,49.9%{transform:none}50%,100%{transform:translateY(-2px) scaleY(1.02)}}
 @keyframes wkHop{0%{transform:scale(1.1,.88)}15%{transform:translateY(-22px) scale(.94,1.08)}50%{transform:translateY(-40px)}85%{transform:translateY(-16px) scale(.96,1.05)}100%{transform:scale(1.12,.86)}}
-@keyframes bdPop{0%{transform:translateX(-50%)}30%{transform:translateX(-50%) scale(1.08,.9)}60%{transform:translateX(-50%) scale(.95,1.08)}100%{transform:translateX(-50%)}}
-@keyframes bdIdle{0%,49.9%{transform:translateX(-50%)}50%,100%{transform:translateX(-50%) translateY(-2px)}}
-@keyframes pxBob{0%,49.9%{transform:none}50%,100%{transform:translateY(-3px)}}
-@keyframes pxTw{0%,49.9%{opacity:1}50%,100%{opacity:.25}}
-@keyframes pxRise{0%{opacity:0;transform:none}15%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}
-@media (prefers-reduced-motion:reduce){.stg *,#walker{animation:none!important;transition:none!important}}
+@keyframes wkGlow{0%,100%{opacity:.7}50%{opacity:1}}
+@keyframes bdPop{0%{transform:none}30%{transform:scale(1.08,.9)}60%{transform:scale(.95,1.08)}100%{transform:none}}
+@keyframes bdIdle{0%,49.9%{transform:none}50%,100%{transform:translateY(-2px)}}
+@keyframes pxRise{0%{opacity:0;transform:none}15%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+@media (prefers-reduced-motion:reduce){.stg *,#walker,#walker::before{animation:none!important;transition:none!important}}
 .rt h3{font-size:1.35rem}
 .rt .tag{display:inline-block;background:var(--yolk);border-radius:999px;padding:1px 12px;font-size:.82rem;font-weight:700;margin-bottom:6px}
 .rt ul{margin:8px 0 0;padding-left:1.2em}
@@ -169,12 +172,11 @@ a{color:var(--teal-d)}
   <h2 class="h">三條路，一階一階往上</h2>
   <p class="sub">點階梯看每一階在做什麼。</p>
   <div class="stairs"><div class="stg" role="group" aria-label="三階路線">
-    <i class="stars" aria-hidden="true"></i><i class="stars b" aria-hidden="true"></i>
-    <div class="hud" aria-hidden="true">STAGE <span id="stN">2</span>/3</div>
-    <button type="button" class="st" data-r="0" aria-label="第一階 社區共餐"><span class="gr"></span><span class="gt"></span><img class="bd" src="img/st1.webp" alt="" width="452" height="330"><i class="ht"></i><i class="ht b"></i><span class="nm">社區<br>共餐</span></button>
-    <button type="button" class="st" data-r="1" aria-label="第二階 關懷據點"><span class="gr"></span><span class="gt"></span><img class="bd" src="img/st2.webp" alt="" width="428" height="330"><i class="ht"></i><i class="ht b"></i><span class="nm">關懷<br>據點</span></button>
-    <button type="button" class="st" data-r="2" aria-label="第三階 C 級巷弄長照站"><span class="gr"></span><span class="gt"></span><img class="bd" src="img/st3.webp" alt="" width="411" height="330"><i class="ht"></i><i class="ht b"></i><span class="nm">C 級<br>長照站</span></button>
-    <div id="walker" aria-hidden="true"><i class="cur"></i><span class="fl"><img src="img/sprite.webp" alt="" width="127" height="260"></span></div>
+    <i class="arc a1" aria-hidden="true"></i><i class="arc a2" aria-hidden="true"></i>
+    <button type="button" class="st" data-r="0" aria-label="第一階 社區共餐"><span class="gr"></span><span class="gt"></span><span class="nu" aria-hidden="true">1</span><img class="bd" src="img/st1.webp" alt="" width="452" height="330"><i class="ht"></i><i class="ht b"></i><span class="tg">第一階</span><span class="nm">社區共餐</span></button>
+    <button type="button" class="st" data-r="1" aria-label="第二階 關懷據點"><span class="gr"></span><span class="gt"></span><span class="nu" aria-hidden="true">2</span><img class="bd" src="img/st2.webp" alt="" width="428" height="330"><i class="ht"></i><i class="ht b"></i><span class="tg">第二階</span><span class="nm">關懷據點</span></button>
+    <button type="button" class="st" data-r="2" aria-label="第三階 C 級巷弄長照站"><span class="gr"></span><span class="gt"></span><span class="nu" aria-hidden="true">3</span><img class="bd" src="img/st3.webp" alt="" width="411" height="330"><i class="ht"></i><i class="ht b"></i><span class="tg">第三階</span><span class="nm">C 級長照站</span></button>
+    <div id="walker" aria-hidden="true"><span class="fl"><img src="img/sprite.webp" alt="" width="127" height="260"></span></div>
   </div></div>
   <div class="aura"><div class="card rt" id="routeBox"></div></div>
   <div class="note"><b>老闆說的「C 據點」多半是第三階。</b>它不能直接申請，要先把第二階做起來，所以這半年的目標是第二階。</div>
@@ -949,7 +951,7 @@ function paintRoute(){
   var r=ROUTES[curRoute],box=$("routeBox");box.textContent="";
   walker.style.setProperty("--i",curRoute);walker.style.setProperty("--wb",WB[curRoute]+"px");
   if(curRoute!==prevRoute){walker.classList.toggle("flip",curRoute<prevRoute);walker.classList.remove("hop");void walker.offsetWidth;walker.classList.add("hop");prevRoute=curRoute;}
-  $("stN").textContent=curRoute+1;
+  document.querySelectorAll(".stg .arc").forEach(function(a,i){a.classList.toggle("lit",i<curRoute);});
   document.querySelectorAll(".stairs .st").forEach(function(g,i){g.classList.toggle("on",i===curRoute);g.setAttribute("aria-pressed",i===curRoute);});
   box.appendChild(el("span","tag",r.tag));box.appendChild(el("h3",null,r.h));
   var ul=el("ul");r.li.forEach(function(x){ul.appendChild(el("li",null,x));});box.appendChild(ul);
