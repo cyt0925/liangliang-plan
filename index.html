@@ -111,6 +111,52 @@ a{color:var(--teal-d)}
   <p class="sync" id="syncNote">勾選與修改會存在這台裝置。</p>
 </section>
 
+<!-- ========== 情報 ========== -->
+<style>
+.vsel{display:grid;gap:6px;font-size:.92rem;color:var(--soft)}
+.vnum{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:18px}
+.vnum>div{padding:0 10px;border-left:1px solid var(--line)}.vnum>div:first-child{padding-left:0;border-left:0}
+.vnum b{display:block;font-family:var(--display);font-weight:400;font-size:1.7rem;line-height:1.15;color:var(--warm)}
+.vnum span{font-size:.8rem;color:var(--soft)}
+.vsay{margin-top:16px;padding-left:12px;border-left:2px solid var(--warm);font-size:.98rem}
+.vsay b{color:#eaffc8}
+.vpts{margin-top:14px;display:grid;gap:10px}
+.vpt{font-size:.92rem}.vpt b{display:block;font-weight:500}.vpt span{color:var(--soft);font-size:.84rem}
+.tg2{display:inline-block;white-space:nowrap;flex:none;font-size:.72rem;padding:0 7px;border-radius:4px;margin-left:6px;vertical-align:1px;box-shadow:0 0 0 1px currentColor}
+.tg2.ok{color:rgb(180,255,100)}.tg2.ask{color:#FF9B73}.tg2.c{color:var(--warm)}
+.vbars{display:grid;gap:5px}
+.vbar{display:grid;grid-template-columns:4.2em 1fr 3.4em;gap:8px;align-items:center;width:100%;padding:3px 4px;font-size:.86rem;text-align:left;border-radius:5px}
+.vbar i{display:block;height:10px;border-radius:3px;background:rgba(242,236,223,.1);position:relative;overflow:hidden}
+.vbar i::after{content:"";position:absolute;inset:0;width:var(--w);background:#6fae5a;border-radius:3px}
+.vbar.none i::after{background:var(--warm)}
+.vbar em{font-style:normal;text-align:right;color:var(--soft);font-family:var(--display)}
+.vbar.sel{background:rgba(180,255,100,.12);box-shadow:0 0 0 1px rgba(180,255,100,.5)}
+.vbars[data-short] .vbar:nth-child(n+11){display:none}
+.vleg{display:flex;gap:16px;font-size:.8rem;color:var(--soft);margin-bottom:8px}
+.vleg i{display:inline-block;width:10px;height:10px;border-radius:3px;background:#6fae5a;margin-right:5px}.vleg i.n{background:var(--warm)}
+.src{font-size:.8rem;color:var(--soft);line-height:1.7}.src a{color:inherit}
+#adviceList .more a{color:var(--warm)}
+#p-intel .ed{align-self:flex-start;padding:3px 14px;font-size:.85rem;margin-top:10px}
+</style>
+<section class="page" id="p-intel" hidden>
+  <h2 class="h">這個里的現況</h2>
+  <p class="sub">數字直接讀臺北市政府的公開資料，每月自動更新。</p>
+  <label class="vsel" for="villSel">倆倆在哪個里<select id="villSel"><option value="">先選一個里</option></select></label>
+  <div id="villBox"></div>
+
+  <h2 class="h">文山區全貌</h2>
+  <p class="sub" id="distSub">讀取中。</p>
+  <div class="vleg"><span><i></i>已有據點</span><span><i class="n"></i>還沒有據點</span><span>長度是 65 歲以上人數</span></div>
+  <div class="vbars" id="villBars" data-short></div>
+  <button type="button" class="ed" id="barsMore">顯示全部 43 里</button>
+
+  <h2 class="h">讀完條文後的建議</h2>
+  <p class="sub">根據補助計畫條文和公開名單整理。標「待確認」的，要打電話問過才算數。</p>
+  <div class="red" id="adviceList"></div>
+
+  <p class="src" id="intelSrc"></p>
+</section>
+
 <!-- ========== 路線 ========== -->
 <style>
 /* 路線階梯：玻璃梯田。小精靈和三張建築是使用者提供的像素圖，三張建築一律同高（--bh） */
@@ -475,6 +521,7 @@ a{color:var(--teal-d)}
 <nav class="tabs" aria-label="分頁">
   <button type="button" data-tab="home" aria-current="page"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span>集章卡</button>
   <button type="button" data-tab="route"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 20h6v-5h6v-5h6V5"/></svg></span>路線</button>
+  <button type="button" data-tab="intel"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11.5l2 2 3.5-4"/></svg></span>情報</button>
   <button type="button" data-tab="time"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>時程</button>
   <button type="button" data-tab="money"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l6 4"/></svg></span>經費</button>
   <button type="button" data-tab="tools"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M9 8V5h6v3M4 13h16"/></svg></span>工具箱</button>
@@ -850,6 +897,13 @@ h1,h2,h3{font-weight:400}
 input[type=number],input[type=text],input[type=date],textarea{-webkit-appearance:none;appearance:none;border:0!important;border-radius:7px!important;background:rgba(12,24,17,.75)!important;color:var(--ink)!important;padding:9px 11px!important;margin:2px;width:calc(100% - 4px);box-sizing:border-box;font:inherit;box-shadow:0 0 0 2px #3d6b4f,inset 2px 2px rgba(0,0,0,.3),inset -2px -2px rgba(255,255,255,.05)!important;outline:0!important;color-scheme:dark}
 input[type=number]:focus,input[type=text]:focus,input[type=date]:focus,textarea:focus{box-shadow:0 0 0 2px rgb(180,255,100),inset 2px 2px rgba(0,0,0,.3),0 0 14px rgba(180,255,100,.4)!important}
 input[type=number]{font-family:var(--display);font-size:1.05rem}
+
+/* 六個分頁 */
+.tabs{grid-template-columns:repeat(6,1fr)}
+@media (max-width:420px){.tabs button{font-size:.68rem}.tabs .ic{width:44px}}
+select{-webkit-appearance:none;appearance:none;border:0;border-radius:7px;background:rgba(12,24,17,.75) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23B4FF64' stroke-width='2'/%3E%3C/svg%3E") right 12px center no-repeat;color:var(--ink);padding:10px 34px 10px 12px;margin:2px;width:calc(100% - 4px);font:inherit;font-size:1.05rem;box-shadow:0 0 0 2px #3d6b4f,inset 2px 2px rgba(0,0,0,.3);outline:0;color-scheme:dark}
+select:focus{box-shadow:0 0 0 2px rgb(180,255,100),0 0 14px rgba(180,255,100,.4)}
+#p-intel .ed{border:0;border-radius:7px;background:rgba(22,48,31,.88);color:#d9e6d6;box-shadow:0 0 0 2px #3d6b4f,inset 2px 2px rgba(255,255,255,.07),inset -2px -2px rgba(0,0,0,.24)}
 </style>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="bk" aria-hidden="true"><i data-k="park" style="background-image:url(img/park.jpg)"></i><i data-k="walk" style="background-image:url(img/walk.jpg)"></i></div>
@@ -949,8 +1003,8 @@ var RULES=[
 
 /* ---------- 狀態與儲存 ---------- */
 var KEY="cian-plan-v1";
-var state={checks:{},rules:{},gates:{}};
-try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw)||{};state.checks=p.checks||{};state.rules=p.rules||{};state.gates=p.gates||{};}}catch(e){}
+var state={checks:{},rules:{},gates:{},vill:""};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw)||{};state.checks=p.checks||{};state.rules=p.rules||{};state.gates=p.gates||{};state.vill=p.vill||"";}}catch(e){}
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 var db=null,canWrite=true;
 function setSync(m){$("syncNote").textContent=m;}
@@ -1116,6 +1170,70 @@ function editRule(r){var box=ruleEls[r.id],c=cur(r);box.textContent="";box.appen
   box.appendChild(f);ta.focus();}
 RULES.forEach(function(r){var box=el("div","rule");ruleEls[r.id]=box;$("ruleList").appendChild(box);paintRule(r);});
 
+
+/* ---------- 情報：里的現況、文山區全貌、條文建議 ---------- */
+var LAWURL="https://laws.gov.taipei/Law/LawSearch/LawInformation/FL078396";
+/* [標題, 內容, 狀態 ok=條文或資料查得到 / ask=要再確認, 來源名稱, 來源網址] */
+var ADVICE=[
+ ["日照機構本身不在可申請的名單上","補助對象只有四種：立案的社會團體（含社區發展協會）、章程有社會福利事項的基金會、其他立案的非營利組織、里辦公處和學校。倆倆是社區長照機構，要嘛由里辦公處申請，要嘛由一個立案的協會或基金會申請。倆倆的開幕報導提到經營團隊有長照協會的背景，如果那個協會是立案社團，它也能當申請單位，等於多一條不必全靠里長的路。這點請朋友向老闆確認。","ok","實施計畫第參點",LAWURL],
+ ["里內已經有據點，不等於不能申請","條文寫新據點以里內尚未設置為原則，但有兩個例外：該里只有樂齡學堂；或該里已有據點，經社會局審核確認還有需求。{HAS}所以多半會遇到「已經有」。遇到時不要直接放棄，計畫書裡要用人數說明為什麼還需要，上面那一區的數字可以直接引用。","ok","實施計畫第肆點",LAWURL],
+ ["也可以不新設，和現有據點合作","公開名單上，文山區有不少據點登記了兩三個地址，代表一個據點可以在不只一個場地辦活動。如果倆倆所在的里已經有里辦公處或協會在辦，倆倆當它的另一個場地，可能比重新申請快得多，也不必等 1 月 15 日。做法和限制要問社會局承辦。","ask","據點公開名單","https://data.gov.tw/dataset/121285"],
+ ["服務對象是 60 歲以上，不是 65","條文寫年滿 60 歲以上的長者。招募和估人數都用 60 歲算，母數會比 65 歲多三成左右。","ok","實施計畫第陸點",LAWURL],
+ ["場地有四個硬條件","合法房屋（非違建）、室內至少 35 平方公尺（約 10 坪）、要在地上樓層、要投保公共意外責任險。而且是會勘通過後才能申請，不是申請後才會勘。倆倆在 2 樓，樓層沒問題，但長輩怎麼上樓、無障礙動線會是會勘重點。","ok","實施計畫第捌點",LAWURL],
+ ["里辦公處申請的話，錢是先花再領","里辦公處的補助款是先核銷後撥款，而且撥到區公所再轉給里辦公處。也就是前幾個月的餐費和講師費要有人先墊。誰墊、墊多少、多久拿回來，要寫進合作備忘錄。","ok","實施計畫第拾壹點",LAWURL],
+ ["設備補助不要拿太滿","拿了設備補助之後，營運不滿三年就收掉，要按沒用到的月份比例把錢繳回去。第一年還在試，設備先用倆倆現有的，真的缺再申請。","ok","實施計畫第拾參點",LAWURL],
+ ["行政工作比想像多","每個月 5 日前要上補助平台填月報、成果花絮；簽到要用社會局的刷卡機；志工和講師的簽到表要本人親簽；單據要保存五年。這些要算一個固定的人來做，不能當成順便。","ok","實施計畫第拾參點",LAWURL],
+ ["三件會出事的小事","服務時段場地內不能有競選文宣；不能賣健康食品；不能抽血或做醫療輔助行為。倆倆平常有護理人員，更要把日照和據點的活動分清楚。","ok","實施計畫第拾參點",LAWURL],
+ ["今年底里長剛改選","地方選舉在 11 月底投票，新任里長 12 月 25 日就職。先確認倆倆所在的里是不是同一位里長。換人的話，前面談的都要重來，而且新里長上任頭一個月很忙，1 月 15 日會更趕。","ask","",""],
+ ["升級到 C 級是多數據點走的路","{CSTAT}所以老闆要的 C 級不是特例，但都是先有據點才升上去的。","ok","C 級單位公開名單","https://data.gov.tw/dataset/135497"]
+];
+var intel=null;
+function realPts(v){return v.pts.filter(function(p){return p.kind.indexOf("樂齡學堂")<0;});}
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+function paintVill(){
+  var box=$("villBox");box.textContent="";if(!intel)return;
+  var v=null;intel.villages.forEach(function(x){if(x.n===state.vill)v=x;});
+  document.querySelectorAll("#villBars .vbar").forEach(function(b){b.classList.toggle("sel",b.dataset.n===state.vill);});
+  if(!v){box.appendChild(el("p","vsay","不確定是哪個里的話，把倆倆的門牌拿去問區公所，或看里辦公處的公告欄。選了之後這裡會算出人數和現有據點。"));return;}
+  var rank=intel.villages.indexOf(v)+1,nums=el("div","vnum");
+  [[fmt(v.a60),"60 歲以上（服務對象）"],[fmt(v.a65)+"",Math.round(v.a65/v.all*1000)/10+"% 是 65 歲以上"],["第 "+rank,"65 歲以上人數，"+intel.villages.length+" 里中的排名"]].forEach(function(x){var d=el("div");d.appendChild(el("b",null,x[0]));d.appendChild(el("span",null,x[1]));nums.appendChild(d);});
+  box.appendChild(nums);
+  var real=realPts(v),say=el("p","vsay");
+  if(!v.pts.length){say.appendChild(el("b",null,"這個里還沒有據點。"));say.appendChild(document.createTextNode("符合新設原則，第二題可以答「還沒有」。"));}
+  else if(!real.length){say.appendChild(el("b",null,"這個里只有樂齡學堂。"));say.appendChild(document.createTextNode("依條文仍然可以申請新據點，第二題可以答「還沒有」，送件時註明這一點。"));}
+  else{say.appendChild(el("b",null,"這個里已經有 "+real.length+" 個據點。"));say.appendChild(document.createTextNode("還是可以申請，但要讓社會局認定「尚有設置需求」。以 20 人一班估，"+fmt(v.a60)+" 位 60 歲以上長輩裡，現有據點能照顧到的比例很低，這就是理由。也可以先找下面這"+(real.length>1?"幾":"")+"個單位談合作。"));}
+  box.appendChild(say);
+  if(v.pts.length){var l=el("div","vpts");v.pts.forEach(function(p){var d=el("div","vpt"),b=el("b",null,p.name);
+    if(p.c){b.appendChild(el("span","tg2 c","C 級"));}d.appendChild(b);d.appendChild(el("span",null,p.kind+"　"+p.addr));l.appendChild(d);});box.appendChild(l);}
+}
+function paintIntel(){
+  var V=intel.villages,sel=$("villSel"),bars=$("villBars"),max=V[0].a65;
+  V.slice().sort(function(a,b){return a.n.localeCompare(b.n,"zh-Hant");}).forEach(function(v){var o=document.createElement("option");o.value=v.n;o.textContent=v.n;sel.appendChild(o);});
+  sel.value=state.vill;
+  V.forEach(function(v){var b=el("button","vbar"+(realPts(v).length?"":" none"));b.type="button";b.dataset.n=v.n;b.style.setProperty("--w",(v.a65/max*100)+"%");
+    b.appendChild(el("span",null,v.n));b.appendChild(el("i"));b.appendChild(el("em",null,fmt(v.a65)));
+    b.setAttribute("aria-label",v.n+"，65 歲以上 "+v.a65+" 人，"+(realPts(v).length?"已有據點":"還沒有據點"));
+    b.addEventListener("click",function(){pickVill(v.n);});bars.appendChild(b);});
+  var none=V.filter(function(v){return !realPts(v).length;}),pts=0,cs=0,a65=0,a60=0;
+  V.forEach(function(v){a65+=v.a65;a60+=v.a60;realPts(v).forEach(function(p){pts++;if(p.c)cs++;});});
+  $("distSub").textContent="文山區 "+V.length+" 個里，60 歲以上 "+fmt(a60)+" 人。"+(V.length-none.length)+" 個里已有據點，還沒有的剩 "+none.length+" 個："+none.map(function(v){return v.n;}).join("、")+"。";
+  var list=$("adviceList");
+  ADVICE.forEach(function(a){var body=a[1].replace("{HAS}","文山區 "+V.length+" 個里只剩 "+none.length+" 個里沒有據點，").replace("{CSTAT}","文山區 "+pts+" 個據點裡，有 "+cs+" 個同時是 C 級巷弄長照站。");
+    var d=el("div","rd"),b=el("button",null,a[0]);b.type="button";b.setAttribute("aria-expanded","false");b.appendChild(el("span","tg2 "+a[2],a[2]==="ok"?"查得到":"待確認"));
+    var more=el("div","more"),inner=el("div"),p=el("p",null,body);
+    if(a[4]){p.appendChild(document.createTextNode("　來源："));var l=el("a",null,a[3]);l.href=a[4];l.rel="noopener";l.target="_blank";p.appendChild(l);}
+    inner.appendChild(p);more.appendChild(inner);
+    b.addEventListener("click",function(){if(d.hasAttribute("open"))d.removeAttribute("open");else d.setAttribute("open","");b.setAttribute("aria-expanded",d.hasAttribute("open"));});
+    d.appendChild(b);d.appendChild(more);list.appendChild(d);});
+  var src=$("intelSrc");src.appendChild(document.createTextNode("人口是 "+intel.pop_month+"的戶籍資料，資料檔更新於 "+intel.updated+"。條文是 114 年 12 月 17 日修正、115 年 1 月 1 日生效的版本。來源："));
+  intel.sources.forEach(function(x,i){if(i)src.appendChild(document.createTextNode("、"));var l=el("a",null,x.t+"（"+x.f+"）");l.href=x.u;l.rel="noopener";l.target="_blank";src.appendChild(l);});
+  paintVill();
+}
+function pickVill(n){state.vill=n;saveLocal();$("villSel").value=n;paintVill();}
+$("villSel").addEventListener("change",function(){pickVill(this.value);});
+$("barsMore").addEventListener("click",function(){var b=$("villBars");if(b.hasAttribute("data-short")){b.removeAttribute("data-short");this.textContent="只看前 10 里";}else{b.setAttribute("data-short","");this.textContent="顯示全部 43 里";}});
+fetch("data/wenshan.json").then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){intel=d;paintIntel();}).catch(function(){$("distSub").textContent="資料暫時讀不到，重新整理再試一次。";});
+
 /* ---------- 重新整理衍生畫面 ---------- */
 function refresh(){
   STAGES.forEach(function(s,i){var d=stageDone(s);slots[i].classList.toggle("done",d);
@@ -1132,7 +1250,7 @@ var now=new Date(),left=Math.round((new Date(2027,0,15)-new Date(now.getFullYear
 $("daysLeft").textContent=left>=0?left:"0";
 
 /* ---------- 分頁 ---------- */
-var TABS=["home","route","time","money","tools"];
+var TABS=["home","route","intel","time","money","tools"];
 var curTab="home";
 var ptBusy=null;
 function ptEnd(){if(!ptBusy)return;clearTimeout(ptBusy.t);ptBusy.from.hidden=true;
@@ -1257,7 +1375,7 @@ if(io){document.querySelectorAll(".page").forEach(function(pg){[].forEach.call(p
   if(el.matches(".hero,.chips,style"))return;
   if(el.matches(".tool"))[].forEach.call(el.children,function(k){k.classList.add("rv");});else el.classList.add("rv");});});
   var cur=document.querySelector(".page:not([hidden])");if(cur)arm(cur);}
-var BG={"p-home":"park","p-route":"walk","p-time":"walk","p-money":"park","p-tools":"walk"};
+var BG={"p-home":"park","p-route":"walk","p-intel":"park","p-time":"walk","p-money":"park","p-tools":"walk"};
 function backdrop(id){document.querySelectorAll("#bk i").forEach(function(i){i.classList.toggle("on",i.dataset.k===BG[id]);});}
 backdrop((document.querySelector(".page:not([hidden])")||home).id);
 window.__fx={enter:function(page,dir){wind=-dir*5;arm(page);backdrop(page.id);}};
