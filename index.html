@@ -154,6 +154,7 @@ a{color:var(--teal-d)}
   <p class="sub">根據補助計畫條文和公開名單整理。標「待確認」的，要打電話問過才算數。</p>
   <div class="red" id="adviceList"></div>
 
+  <p class="src" id="watchNote"></p>
   <p class="src" id="intelSrc"></p>
 </section>
 
@@ -947,7 +948,7 @@ var DOCS=[
 ];
 var GATES=[
  {id:"g1",q:"倆倆那塊獨立空間，可以兼作據點嗎？",why:"倆倆今年 9 月才開幕，核准 60 案。要看那塊空間算不算在核准服務面積內、長輩進出會不會穿過照護區。",y:"可以",n:"不行"},
- {id:"g2",q:"倆倆所在的里，還沒有據點嗎？",why:"新設據點以里內還沒有據點為原則。社會局網站有尚未布建里別一覽表。",y:"還沒有",n:"已經有"},
+ {id:"g2",q:"倆倆所在的里，還沒有據點嗎？",why:"新設據點以里內還沒有據點為原則。已經有也還能申請，但要說明為什麼還需要。「情報」分頁可以查你們那個里。",y:"還沒有",n:"已經有"},
  {id:"g3",q:"場地會勘排得進 1 月 15 日前嗎？",why:"規定是會勘通過後才能申請。離截止只剩一個月。",y:"排得到",n:"排不到"}
 ];
 var ROUTES=[
@@ -1062,9 +1063,10 @@ function paintVerdict(){
   var v=$("verdict"),vals=GATES.map(function(g){return state.gates[g.id]||"";});v.textContent="";
   GATES.forEach(function(g){var s=state.gates[g.id]||"";gateBtns[g.id][0].setAttribute("aria-pressed",s==="yes");gateBtns[g.id][1].setAttribute("aria-pressed",s==="no");});
   var no=vals.indexOf("no"),blank=vals.filter(function(x){return !x;}).length,title,body,go;
-  if(no===0){title="先處理空間";body="那塊空間不能直接用。問承辦人要不要辦設立變更，或換一個不在核准面積內的空間。今年先走備案。";go="b";}
-  else if(no>0){title="今年走備案";body="先自費每週辦一次共餐，把紀錄留好，明年 1 月 15 日前再申請。";go="b";}
+  if(vals[0]==="no"){title="先處理空間";body="那塊空間不能直接用。問承辦人要不要辦設立變更，或換一個不在核准面積內的空間。今年先走備案。";go="b";}
+  else if(vals[2]==="no"){title="今年走備案";body="會勘排不進去就趕不上。先自費每週辦一次共餐，把紀錄留好，明年 1 月 15 日前再申請。";go="b";}
   else if(blank){title="還有 "+blank+" 題沒有答案";body="這三題用電話和一張許可證就能解決。答完這裡會告訴你走哪條路。";go="";}
+  else if(vals[1]==="no"){title="可以申請，但要說明需求";body="里內已有據點還是能申請，條件是社會局審核後認定還有需求。計畫書要用人數說明為什麼還需要，數字在「情報」分頁。也可以先找現有據點談合作。其他照集章卡往下做。";go="a";}
   else{title="全力趕 1 月 15 日";body="三題都過關。接下來是里長會議、會勘、計畫書，照集章卡往下做。";go="a";}
   v.appendChild(el("b",null,title));v.appendChild(el("span",null,body));
   if(go){var b=el("button","gbtn");b.type="button";b.appendChild(el("span",null,go==="a"?"看趕件時程":"看備案時程"));b.insertAdjacentHTML("beforeend",'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 43" aria-hidden="true"><polygon points="39.58,4.46 44.11,0 66,21.5 44.11,43 39.58,38.54 56.94,21.5"/><polygon points="19.79,4.46 24.32,0 46.21,21.5 24.32,43 19.79,38.54 37.15,21.5"/><polygon points="0,4.46 4.53,0 26.42,21.5 4.53,43 0,38.54 17.36,21.5"/></svg>');b.addEventListener("click",function(){setPlan(go);show("time");});v.appendChild(b);if(!planTouched)setPlan(go,true);}
@@ -1232,6 +1234,9 @@ function paintIntel(){
 function pickVill(n){state.vill=n;saveLocal();$("villSel").value=n;paintVill();}
 $("villSel").addEventListener("change",function(){pickVill(this.value);});
 $("barsMore").addEventListener("click",function(){var b=$("villBars");if(b.hasAttribute("data-short")){b.removeAttribute("data-short");this.textContent="只看前 10 里";}else{b.setAttribute("data-short","");this.textContent="顯示全部 43 里";}});
+fetch("data/watch.json").then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(w){var n=$("watchNote");
+  if(w.changed){n.className="vsay";n.appendChild(el("b",null,"規定有變動，下面的建議要重新核對。"));n.appendChild(document.createTextNode(w.note+"（"+w.checked+" 檢查）"));}
+  else{n.textContent="條文與公告每週檢查一次，上次檢查 "+w.checked+"，沒有變動。";}}).catch(function(){});
 fetch("data/wenshan.json").then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){intel=d;paintIntel();}).catch(function(){$("distSub").textContent="資料暫時讀不到，重新整理再試一次。";});
 
 /* ---------- 重新整理衍生畫面 ---------- */
