@@ -822,6 +822,19 @@ h1,h2,h3{font-weight:400}
 .ck .box::before{background:#B4FF64!important;transform:none!important;transition:opacity .12s steps(2)!important}
 .ck input:checked+.box{--b:rgb(180,255,100);animation:none!important;box-shadow:0 0 0 2px var(--b),inset 2px 2px rgba(255,255,255,.07),inset -2px -2px rgba(0,0,0,.24),0 0 14px rgba(180,255,100,.45)!important}
 .ck .box svg{transition:none!important;filter:none!important}.ck input:checked+.box svg{transform:none!important}
+
+/* 時程和紅線的展開列：同一套微光復古風，展開時亮邊加微光 */
+.ev,.rd{--b:#3d6b4f;--glow:0 0 0 rgba(0,0,0,0);border:0!important;border-radius:7px!important;background:rgba(22,48,31,.88)!important;box-shadow:0 0 0 2px var(--b),inset 2px 2px rgba(255,255,255,.07),inset -2px -2px rgba(0,0,0,.24),var(--glow);margin:2px 2px 12px;overflow:visible}
+.ev>button,.rd>button{padding:12px 14px!important}
+.ev .more p{padding:0 14px 13px!important}.rd .more p{padding:0 14px 13px 36px!important}
+.ev[open],.rd[open]{--b:rgb(180,255,100);--glow:0 0 14px rgba(180,255,100,.35)}
+.ev.dead{--b:#FF9B73}.ev.dead[open]{--glow:0 0 14px rgba(255,155,115,.4)}
+.rd[open]{--b:#FF9B73;--glow:0 0 14px rgba(255,155,115,.35)}
+.ev>button:active,.rd>button:active{transform:translateY(1px)}
+.ev::before{border-radius:3px!important}
+.ev .when{border-radius:5px!important}
+.rd>button::before{border-radius:3px!important}
+.ev .chev{color:var(--b)}
 </style>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="bk" aria-hidden="true"><i data-k="park" style="background-image:url(img/park.jpg)"></i><i data-k="walk" style="background-image:url(img/walk.jpg)"></i></div>
