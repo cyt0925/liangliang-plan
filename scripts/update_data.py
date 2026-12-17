@@ -13,6 +13,9 @@ import csv, io, json, re, sys, unicodedata, urllib.request, datetime
 
 BASE = "https://data.taipei/api/dataset/"
 POP = BASE + "a6394e3f-3514-4542-87bd-de4310a40db3/resource/c8f5b53d-ef3d-4321-ae8e-58cd2a5ee73c/download"
+# 較早年份的檔，只拿來算趨勢；抓不到不影響主要資料
+POP_OLD = [BASE + "a6394e3f-3514-4542-87bd-de4310a40db3/resource/09c661ed-368c-44cb-8d1e-cbe7ececf2ec/download",
+           BASE + "a6394e3f-3514-4542-87bd-de4310a40db3/resource/a92f4f08-9c3c-4122-98ce-00a3c38ece06/download"]
 PTS = BASE + "d082dc87-d3fd-479d-89c6-745ff1be955a/resource/11930dc6-4092-4bde-a42c-7722e0416462/download"
 CST = BASE + "48a04f42-094e-46a0-a279-b4d8b703a7b3/resource/ffab5e5f-4a0f-4759-8531-5302379509cd/download"
 DIST = "63000080"  # 文山區
@@ -45,12 +48,30 @@ def main():
     rows = [r for r in pop[1:] if len(r) > age0 and r[0].isdigit() and r[4] == "計"
             and r[2].startswith(DIST) and len(r[2]) > len(DIST)]
     y, m = max((int(r[0]), int(r[1])) for r in rows)
+    old = []
+    for u in POP_OLD:
+        try:
+            o = list(csv.reader(io.StringIO(fetch(u))))
+            old += [r for r in o[1:] if len(r) > age0 and r[0].isdigit() and r[4] == "計"
+                    and r[2].startswith(DIST) and len(r[2]) > len(DIST)]
+        except Exception as e:  # noqa
+            print("舊年份抓不到，略過：", e, file=sys.stderr)
+    # 趨勢：每年 12 月，加上最新一個月
+    marks = sorted({(int(r[0]), 12) for r in rows + old if int(r[1]) == 12} | {(y, m)})
+    hist = {}
+    for r in rows + old:
+        k = (int(r[0]), int(r[1]))
+        if k in marks:
+            ages = [int(x or 0) for x in r[age0:age0 + 101]]
+            hist.setdefault(r[3], {})[k] = sum(ages[60:])
     vill = {}
     for r in rows:
         if (int(r[0]), int(r[1])) != (y, m):
             continue
         ages = [int(x or 0) for x in r[age0:age0 + 101]]
-        vill[r[3]] = {"n": r[3], "all": int(r[5]), "a60": sum(ages[60:]), "a65": sum(ages[65:]), "pts": []}
+        vill[r[3]] = {"n": r[3], "all": int(r[5]), "a60": sum(ages[60:]), "a65": sum(ages[65:]),
+                      "g": [sum(ages[60:65]), sum(ages[65:75]), sum(ages[75:85]), sum(ages[85:])],
+                      "h": [hist.get(r[3], {}).get(k, 0) for k in marks], "pts": []}
     if len(vill) < 30:
         raise SystemExit("里的數量不對：%d" % len(vill))
 
@@ -72,6 +93,7 @@ def main():
     out = {
         "updated": datetime.date.today().isoformat(),
         "pop_month": "%d 年 %d 月" % (y, m),
+        "hist_labels": ["%d/%d" % k for k in marks],
         "district": "文山區",
         "villages": sorted(vill.values(), key=lambda v: -v["a65"]),
         "no_village": orphan,
