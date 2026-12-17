@@ -61,7 +61,7 @@
   - 按鈕 `.gbtn`：Li-Deheng/shy-moth-10（箭頭流動、外圈擴散）。手機沒有 hover，所以箭頭和外圈改成一直緩緩動。取代了先前的 polina066 版本。
   - 勾選框 `.ck .box`：3HugaDa3/sour-bulldog-7。
   - 強調框 `.aura`：alexruix/heavy-elephant-39（漸層邊加底下暈光）。
-  - 首頁輪播字窗 `.wslide`：javierBarroso/yellow-panda-85。
+  - 首頁輪播字窗 `.wslide`：javierBarroso/yellow-panda-85。2026-12-17 政穎要它也改成微光復古風（小圓角方框、細邊），動畫保留。
 - 切頁動畫：Codrops PageTransitions（https://github.com/codrops/PageTransitions）的 `scaleDown` 搭配 `moveFromRight` / `moveFromLeft`。五個 `.page` 疊在 `#view` 裡各自捲動，`show()` 同時替舊頁和新頁加動畫 class。
 - 最後一段 script 裡的 `build()`（產生樹剪影）目前沒有在用，首頁已改成照片；留著是因為視差還共用同一段程式。
 
@@ -100,7 +100,7 @@
 
 政穎說各段落「就那幾個字，沒有圖」，要真實的圖（公文截圖、實際場地）。
 
-- 五張像素圖示 `img/ic-pin|hill|elders|book|clip.webp` 是政穎給的（嘟嘟畫的），他說可以當圖示自由放。目前放在情報頁三個大標和路線頁「第二階怎麼送件」上面（class `hic`）。`elders` 還沒用。
+- 五張像素圖示 `img/ic-pin|hill|elders|book|clip.webp` 是政穎給的（嘟嘟畫的），他說可以當圖示自由放。目前放在情報頁三個大標和路線頁「第二階怎麼送件」上面（class `hic`）。`elders` 放在情報頁「五年來的變化」小標左邊。
 - 公文原件：`img/doc-*.webp` 是社會局網站 PDF 的頁面截圖（公告正本、實施計畫、116 補助標準第 1、3、12 頁、說明會問答、考核指標、尚未布建里別表）。HTML 放 `<div class="docs" data-docs="key,key">`，由 script 的 `DOCIMG` 產生縮圖，點了開 `#lb` 大圖並連到官方 PDF。社會局改版時要重新轉圖（`pdftoppm -r 110`，縮到寬 1000）。
 - 說明會問答：`QA` 物件（route、money、day 三組），出自「114 年度說明會 QA」PDF，HTML 放 `<div class="qa" data-qa="route">`。
 - 新查到的重點：場地必須在申請的里內；非公有場地要先投保才能送件；切結書要簽名加蓋章；115 年有第二階段申請（5/25–6/18 送件，7–12 月執行），116 年有沒有要問承辦；2–5 時段的效益標準是每時段平均 10 人次，餐飲、問安、訪視三選二。

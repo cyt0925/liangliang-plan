@@ -1043,6 +1043,9 @@ select:focus{box-shadow:0 0 0 2px rgb(180,255,100),0 0 14px rgba(180,255,100,.4)
   #ruleList{columns:2;column-gap:44px}#ruleList .rule{break-inside:avoid}
 }
 @media(min-width:960px){.spark{max-width:600px}.agebar,.ageleg,.cmp{max-width:680px}.quote,.plist{max-width:760px}#p-intel .vnote{max-width:46em}}
+.hd.sm{margin:26px 0 4px}.hd.sm .vh{margin:0}.hd.sm .hic{height:50px!important}
+.wslide{border-radius:7px!important;background:rgba(22,48,31,.88)!important;box-shadow:0 0 0 2px #3d6b4f,inset 2px 2px rgba(255,255,255,.07),inset -2px -2px rgba(0,0,0,.24),0 0 14px rgba(180,255,100,.18)!important;height:2.5em!important}
+.wslide .wtrack span{color:#d9f5b8}
 </style>
 <div id="lb" role="dialog" aria-modal="true" aria-label="公文原件"><div class="bar"><b id="lbT"></b><a id="lbA" target="_blank" rel="noopener">官方 PDF</a><button type="button" id="lbX">關閉</button></div><img id="lbI" alt=""></div>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -1425,7 +1428,7 @@ function paintVill(){
   /* 五年趨勢 */
   var h=v.h||[],L=intel.hist_labels||[];
   if(h.length>1&&h[0]){var d0=h[h.length-1]-h[0],pc=Math.round(d0/h[0]*1000)/10;
-    box.appendChild(el("h3","vh","五年來的變化"));
+    var hh=el("div","hd sm"),him=document.createElement("img");him.className="hic";him.src="img/ic-elders.webp";him.alt="";hh.appendChild(el("h3","vh","五年來的變化"));hh.appendChild(him);box.appendChild(hh);
     var n1=el("p","vnote");n1.appendChild(document.createTextNode("60 歲以上從 "+fmt(h[0])+" 人變成 "+fmt(h[h.length-1])+" 人，"));n1.appendChild(el("b",null,(d0>=0?"多了 ":"少了 ")+fmt(Math.abs(d0))+" 人（"+(d0>=0?"+":"")+pc+"%）"));n1.appendChild(document.createTextNode("。同一時間全里人口是 "+fmt(v.all)+" 人。"));box.appendChild(n1);
     var mn=Math.min.apply(null,h),mx=Math.max.apply(null,h),W=340,H=90,pts=h.map(function(y,i){return [14+i*(W-28)/(h.length-1),H-22-(mx===mn?0:(y-mn)/(mx-mn))*(H-44)];});
     var svg=svgEl("svg",{viewBox:"0 0 "+W+" "+H,"class":"spark",role:"img","aria-label":"60 歲以上人數逐年變化"});
