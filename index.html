@@ -158,18 +158,24 @@ a{color:var(--teal-d)}
 .lows button em{font-style:normal;color:var(--warm);margin-left:6px;font-family:var(--display)}
 </style>
 <section class="page" id="p-intel" hidden>
+  <img class="hic" src="img/ic-pin.webp" alt="" width="246" height="200" loading="lazy">
   <h2 class="h">這個里的現況</h2>
   <p class="sub">數字直接讀臺北市政府的公開資料，每月自動更新。</p>
   <label class="vsel" for="villSel">倆倆在哪個里<select id="villSel"><option value="">先選一個里</option></select></label>
   <div id="villBox"></div>
 
+  <img class="hic" src="img/ic-hill.webp" alt="" width="249" height="200" loading="lazy">
   <h2 class="h">文山區全貌</h2>
   <p class="sub" id="distSub">讀取中。</p>
   <div class="vleg"><span><i></i>已有據點</span><span><i class="n"></i>還沒有據點</span><span>長度是 65 歲以上人數</span></div>
   <div class="vbars" id="villBars" data-short></div>
   <button type="button" class="ed" id="barsMore">顯示全部 43 里</button>
   <div id="distMore"></div>
+  <h3 class="vh">社會局自己的名單</h3>
+  <p class="vnote">社會局 115 年 8 月公布的「尚未布建里別一覽表」，文山區列了 <b>6 個里</b>：景美里、樟林里、興泰里、樟文里、樟樹里、老泉里。上面的長條圖是用開放資料的據點地址算的，兩邊不完全一樣（有的據點設在隔壁里、有的是 8 月之後才成立）。<b>送件時以社會局這張表為準</b>，倆倆所在的里如果在表上，就是優先布建的對象。</p>
+  <div class="docs" data-docs="unbuilt-2"></div>
 
+  <img class="hic" src="img/ic-book.webp" alt="" width="302" height="200" loading="lazy">
   <h2 class="h">讀完條文後的建議</h2>
   <p class="sub">根據補助計畫條文和公開名單整理。標「待確認」的，要打電話問過才算數。</p>
   <div class="red" id="adviceList"></div>
@@ -248,6 +254,7 @@ a{color:var(--teal-d)}
   <div class="aura"><div class="card rt" id="routeBox"></div></div>
   <div class="note"><b>老闆說的「C 據點」多半是第三階。</b>它不能直接申請，要先把第二階做起來，所以這半年的目標是第二階。</div>
 
+  <img class="hic" src="img/ic-clip.webp" alt="" width="259" height="200" loading="lazy">
   <h2 class="h">第二階怎麼送件</h2>
   <p class="sub">里辦公處申請時，文件要先過區公所。</p>
   <div class="card flow">
@@ -258,6 +265,12 @@ a{color:var(--teal-d)}
     <div class="fl org"><i>5</i><div><b>里辦公處＋倆倆</b><span>依核定內容執行，每次活動用補助平台報到</span></div></div>
     <div class="fl"><i>6</i><div><b>區公所與社會局</b><span>成果審查、經費核銷、撥款</span></div></div>
   </div>
+  <h3 class="vh">要讀的公文長這樣</h3>
+  <p class="vnote">都是社會局網站上的原件，點開看大圖，或直接開官方 PDF。</p>
+  <div class="docs" data-docs="plan-1,std116-1,qa-1,audit1-1"></div>
+  <h3 class="vh">送件前，社會局已經答過的問題</h3>
+  <p class="vnote">出自社會局辦的據點計畫說明會問答，原文照錄重點。</p>
+  <div class="qa" data-qa="route"></div>
 </section>
 
 <!-- ========== 時程 ========== -->
@@ -290,6 +303,9 @@ a{color:var(--teal-d)}
   <p class="sub">兩種走法，點開每一段看要做什麼。</p>
   <div class="seg" id="planSeg"><button type="button" data-plan="a" aria-pressed="true">趕 1 月 15 日</button><button type="button" data-plan="b" aria-pressed="false">趕不上，走備案</button></div>
   <div class="tl" id="tl"></div>
+  <h3 class="vh">備案可能不用等到明年</h3>
+  <p class="vnote">115 年社會局在 5 月 18 日另外發了一張公告，開<b>第二階段申請：5 月 25 日到 6 月 18 日送件，執行 7 月到 12 月</b>。116 年會不會照辦還沒公告，但如果 1 月 15 日趕不上，這是比「等到 117 年」更近的一班車。打電話時記得問承辦。</p>
+  <div class="docs" data-docs="notice-1"></div>
 </section>
 
 <!-- ========== 經費 ========== -->
@@ -371,6 +387,11 @@ a{color:var(--teal-d)}
       <div><span>志工保險、背心</span><span>800 元／年、200 元／件</span></div>
       <div><span>講師鐘點費</span><span>外聘最高 1,600<br>內聘最高 800</span></div>
     </div>
+    <h3 class="vh">數字的出處</h3>
+    <p class="vnote">上面每個數字都在這份 14 頁的公告裡。第 3 頁是金額總表，第 12 頁是設備的參考單價，編設備預算時照著填。</p>
+    <div class="docs" data-docs="std116-3,std116-12,std116-1"></div>
+    <h3 class="vh">核銷時最常被問的事</h3>
+    <div class="qa" data-qa="money"></div>
   </div>
 </section>
 
@@ -476,11 +497,19 @@ a{color:var(--teal-d)}
         <div><span>機構窗口</span><span>政府聯繫、計畫管理</span></div>
       </div>
     </div>
+    <h3 class="vh">一個時段要做到什麼程度</h3>
+    <p class="vnote">每週 2 到 5 個時段的據點，116 年度的標準是：<b>每個時段平均至少 10 人次</b>（只算 60 歲以上，共餐人次不算）；餐飲每週至少 1 次、電話問安每月至少 10 人次、關懷訪視每月至少 3 人次，<b>三項選兩項</b>。同一種課不能超過總時段的三分之一。所有人都要刷卡報到。</p>
+    <div class="docs" data-docs="std116-1,audit1-1"></div>
+    <h3 class="vh">排課時社會局怎麼說</h3>
+    <div class="qa" data-qa="day"></div>
   </div>
 
   <div class="tool" id="t-red" hidden>
     <p style="color:var(--soft);font-size:.95rem">倆倆本身受政府管理，據點出問題會連帶影響本業。點開看細節。</p>
     <div class="red" id="redList"></div>
+    <h3 class="vh">條文原文</h3>
+    <p class="vnote">「禁止宗教類型課程及任何形式之助選」「旅遊、聚餐、慶生、烤肉、節慶不予補助」都寫在補助項目及標準第二點。</p>
+    <div class="docs" data-docs="std116-1,plan-1"></div>
   </div>
 
   <div class="tool" id="t-call" hidden>
@@ -520,6 +549,7 @@ a{color:var(--teal-d)}
     <div class="card" id="ruleList"></div>
     <div class="card links">
       <h3 style="font-size:1.15rem">官方資料</h3>
+      <div class="docs" data-docs="notice-1,plan-1,std116-1,std116-3,std116-12,qa-1,audit1-1,unbuilt-2"></div>
       <a href="https://dosw.gov.taipei/News_Content.aspx?n=63FBD779B8854D69&s=207B5C83CE31EEAE" rel="noopener">社會局｜社區照顧關懷據點方案</a>
       <a href="https://www-ws.gov.taipei/001/Upload/358/relfile/17937/7963385/596aaf9a-57cf-4e0d-b08b-96eea162cc0c.pdf" rel="noopener">116 年度補助項目及標準（PDF）</a>
       <a href="https://laws.gov.taipei/Law/LawSearch/LawArticleAmend/FL078396" rel="noopener">臺北市法規查詢｜實施計畫</a>
@@ -925,7 +955,32 @@ input[type=number]{font-family:var(--display);font-size:1.05rem}
 select{-webkit-appearance:none;appearance:none;border:0;border-radius:7px;background:rgba(12,24,17,.75) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23B4FF64' stroke-width='2'/%3E%3C/svg%3E") right 12px center no-repeat;color:var(--ink);padding:10px 34px 10px 12px;margin:2px;width:calc(100% - 4px);font:inherit;font-size:1.05rem;box-shadow:0 0 0 2px #3d6b4f,inset 2px 2px rgba(0,0,0,.3);outline:0;color-scheme:dark}
 select:focus{box-shadow:0 0 0 2px rgb(180,255,100),0 0 14px rgba(180,255,100,.4)}
 #p-intel .ed{border:0;border-radius:7px;background:rgba(22,48,31,.88);color:#d9e6d6;box-shadow:0 0 0 2px #3d6b4f,inset 2px 2px rgba(255,255,255,.07),inset -2px -2px rgba(0,0,0,.24)}
+
+/* 圖示、公文原件、問答 */
+.page>.vh{margin:4px 0 -12px}.page>.vnote{margin-bottom:-6px}
+.hic{display:block;height:74px!important;width:auto!important;max-width:none;align-self:flex-start;margin:6px 0 -2px;image-rendering:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+@media(min-width:960px){.hic{height:92px!important}}
+.docs{display:flex;gap:14px;overflow-x:auto;padding:6px 3px 14px;margin:0 -3px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.doc{flex:none;width:158px;text-align:left;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
+.doc .pg{display:block;aspect-ratio:5/6;overflow:hidden;border-radius:6px;background:#f3eee2;box-shadow:0 0 0 2px #3d6b4f,0 10px 22px rgba(0,0,0,.45);position:relative;transition:box-shadow .2s,transform .2s}
+.doc .pg img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;filter:sepia(.14) contrast(1.04)}
+.doc .pg::after{content:"原件";position:absolute;left:6px;bottom:6px;font-size:.68rem;font-weight:700;color:#1b2f22;background:#F0B07A;border-radius:3px;padding:0 6px}
+.doc:hover .pg,.doc:focus-visible .pg{box-shadow:0 0 0 2px rgb(180,255,100),0 0 18px rgba(180,255,100,.35);transform:translateY(-2px)}
+.doc b{font-weight:500;font-size:.84rem;line-height:1.35}
+.doc span.dm{font-size:.74rem;color:var(--soft)}
+#lb{position:fixed;inset:0;z-index:90;background:rgba(5,12,8,.92);overflow:auto;-webkit-overflow-scrolling:touch;padding:56px 12px 40px;display:none}
+#lb.on{display:block}
+#lb img{display:block;width:100%;max-width:900px;margin:0 auto;border-radius:6px;background:#f3eee2}
+#lb .bar{position:fixed;top:0;left:0;right:0;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;background:rgba(9,18,13,.9);backdrop-filter:blur(8px)}
+#lb .bar b{font-weight:500;font-size:.88rem;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lb .bar a,#lb .bar button{flex:none;padding:4px 12px;border-radius:7px;font-size:.84rem;background:rgba(22,48,31,.9);color:#e6efe2;box-shadow:0 0 0 2px #3d6b4f;text-decoration:none}
+.qa{display:grid;gap:14px}
+@media(min-width:960px){.qa{grid-template-columns:1fr 1fr;gap:16px 28px}}
+.qa div{padding-left:12px;border-left:3px solid #F0B07A;font-size:.9rem}
+.qa b{display:block;font-weight:500;margin-bottom:2px}
+.qa span{color:var(--soft)}
 </style>
+<div id="lb" role="dialog" aria-modal="true" aria-label="公文原件"><div class="bar"><b id="lbT"></b><a id="lbA" target="_blank" rel="noopener">官方 PDF</a><button type="button" id="lbX">關閉</button></div><img id="lbI" alt=""></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="bk" aria-hidden="true"><i data-k="park" style="background-image:url(img/park.jpg)"></i><i data-k="walk" style="background-image:url(img/walk.jpg)"></i></div>
 <script>
@@ -1194,6 +1249,48 @@ RULES.forEach(function(r){var box=el("div","rule");ruleEls[r.id]=box;$("ruleList
 
 
 /* ---------- 情報：里的現況、文山區全貌、條文建議 ---------- */
+
+/* 公文原件與說明會問答 */
+var DOCB="https://www-ws.gov.taipei/001/Upload/358/relfile/17937/7963385/";
+var DOCIMG={
+ "notice-1":["社會局公告（蓋印正本）","115 年 5 月 18 日，第二階段申請","b4a6cdd6-8764-46e0-a6a8-da493995b1e2.pdf"],
+ "plan-1":["實施計畫","條文第 1 頁，共 6 頁","550642fe-06e5-4340-a5e6-94ebcc0a7c9e.pdf"],
+ "std116-1":["116 年度補助項目及標準","第 1 頁，期程與服務規範","596aaf9a-57cf-4e0d-b08b-96eea162cc0c.pdf"],
+ "std116-3":["116 年度補助項目及標準","第 3 頁，金額總表","596aaf9a-57cf-4e0d-b08b-96eea162cc0c.pdf"],
+ "std116-12":["設備費參考單價表","補助標準第 12 頁","596aaf9a-57cf-4e0d-b08b-96eea162cc0c.pdf"],
+ "qa-1":["說明會問答","114 年度，共 11 頁","1e2b7bc6-eb87-493e-b5d4-4e3cfd650612.pdf"],
+ "audit1-1":["輔導考核項目及指標","115 年版，成立後每年要考","9e7c8421-16d4-4417-98e4-d4eeb555c727.pdf"],
+ "unbuilt-2":["尚未布建里別一覽表","115 年 8 月，文山區在這頁","83473e32-21fc-4da0-9c87-97f64d2a4869.pdf"]};
+var QA={
+ route:[["場地一定要在申請的那個里嗎？","是。據點場地所在地要和申請的里相同，所以倆倆在哪個里，就只能和那個里的里長合作。"],
+  ["場地保險可以先審核、之後再補嗎？","不行。不是公有場地的，都要先投保，保險資料跟申請文件一起送。"],
+  ["切結書可以只蓋章嗎？","不行，要簽名加蓋章。里長要親簽。"],
+  ["來參加的長輩一定要住在這個里嗎？","以在地為原則，建議以附近的里為主，沒有硬性限制。"],
+  ["申請表單去哪裡拿？","全部從銀髮族方案補助平台匯出，社會局網站也有公告。"]],
+ money:[["志工當天領了志工費，還能算一份共餐食材費嗎？","不能。志工費已經包含餐點和交通。"],
+  ["講師費怎麼算全額？","每班簽到人數達預定的八成就給全額；沒達到就按人數比例給。"],
+  ["外聘講師要附學經歷證明嗎？","不用，由據點自己認定，每小時最高 1,600 元。"],
+  ["清潔費、二代健保可以報嗎？","可以，都算在一般業務費。"],
+  ["12 月的電費、保費隔年才出帳怎麼辦？","第 4 季核銷要在隔年 1 月 10 日前送，單據可以後補。"],
+  ["可以跟長輩收費嗎？","可以，但收費項目和標準要先報社會局同意。"],
+  ["不到三年就收掉，設備要還嗎？","要，按沒用到的月份比例繳回設備補助。"]],
+ day:[["一個時段可以開兩堂課嗎？","可以，但還是只算一個時段；人次可以兩堂加起來算。"],
+  ["共餐可以一週只辦一次嗎？","可以，規定是每週至少一次。"],
+  ["同一種課不超過三分之一，沒申請講師費的課也算嗎？","算。列在核定表上的課都受這條限制，開放時段也是。"],
+  ["臨時要換課怎麼辦？","單次異動事前寫電子郵件或發文報備就好，其他變更要發正式公文。"],
+  ["志工刷卡少一分鐘會怎樣？","領不到。刷退前先看系統上的刷到時間，確定滿 3 小時再刷。"],
+  ["每個月要交什麼？","每月要在系統寫一則感動故事，平常就要固定留活動照片，考核是看當年度的照片。"]]};
+(function(){
+  var lb=$("lb");function closeLb(){lb.classList.remove("on");document.documentElement.style.overflow="";}
+  $("lbX").addEventListener("click",closeLb);lb.addEventListener("click",function(e){if(e.target===lb)closeLb();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLb();});
+  [].forEach.call(document.querySelectorAll(".docs[data-docs]"),function(box){box.dataset.docs.split(",").forEach(function(k){var d=DOCIMG[k];if(!d)return;
+    var b=el("button","doc");b.type="button";var pg=el("span","pg"),im=document.createElement("img");im.src="img/doc-"+k+".webp";im.alt="";im.loading="lazy";pg.appendChild(im);b.appendChild(pg);b.appendChild(el("b",null,d[0]));b.appendChild(el("span","dm",d[1]));
+    b.setAttribute("aria-label",d[0]+"，"+d[1]+"，看大圖");
+    b.addEventListener("click",function(){$("lbI").src=im.src;$("lbT").textContent=d[0]+"｜"+d[1];$("lbA").href=DOCB+d[2];lb.classList.add("on");lb.scrollTop=0;document.documentElement.style.overflow="hidden";});
+    box.appendChild(b);});});
+  [].forEach.call(document.querySelectorAll(".qa[data-qa]"),function(box){(QA[box.dataset.qa]||[]).forEach(function(q){var d=el("div");d.appendChild(el("b",null,q[0]));d.appendChild(el("span",null,q[1]));box.appendChild(d);});});
+})();
 var LAWURL="https://laws.gov.taipei/Law/LawSearch/LawInformation/FL078396";
 /* [標題, 內容, 狀態 ok=條文或資料查得到 / ask=要再確認, 來源名稱, 來源網址] */
 var ADVICE=[
