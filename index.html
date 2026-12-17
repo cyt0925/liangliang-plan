@@ -160,7 +160,7 @@ a{color:var(--teal-d)}
 <section class="page" id="p-intel" hidden>
   <div class="hd"><h2 class="h">這個里的現況</h2><img class="hic" src="img/ic-pin.webp" alt="" width="246" height="200" loading="lazy"></div>
   <p class="sub">數字直接讀臺北市政府的公開資料，每月自動更新。</p>
-  <label class="vsel" for="villSel">倆倆在哪個里<select id="villSel"><option value="">先選一個里</option></select></label>
+  <label class="vsel" for="villSel">倆倆在景行里（景興路 222 號 2 樓），也可以換別的里比較<select id="villSel"><option value="">先選一個里</option></select></label>
   <div id="villBox"></div>
 
   <div class="hd"><h2 class="h">文山區全貌</h2><img class="hic" src="img/ic-hill.webp" alt="" width="249" height="200" loading="lazy"></div>
@@ -1087,7 +1087,7 @@ var DOCS=[
 ];
 var GATES=[
  {id:"g1",q:"倆倆那塊獨立空間，可以兼作據點嗎？",why:"倆倆今年 9 月才開幕，核准 60 案。要看那塊空間算不算在核准服務面積內、長輩進出會不會穿過照護區。",y:"可以",n:"不行"},
- {id:"g2",q:"倆倆所在的里，還沒有據點嗎？",why:"新設據點以里內還沒有據點為原則。已經有也還能申請，但要說明為什麼還需要。「情報」分頁可以查你們那個里。",y:"還沒有",n:"已經有"},
+ {id:"g2",q:"倆倆所在的里，還沒有據點嗎？",why:"已查到：倆倆在景行里（景興路 222 號 2 樓），里內已有一個據點（天道總會基金會，景中街）。還是可以申請，但要說明為什麼還需要，數字在「情報」分頁。",y:"還沒有",n:"已經有"},
  {id:"g3",q:"場地會勘排得進 1 月 15 日前嗎？",why:"規定是會勘通過後才能申請。離截止只剩一個月。",y:"排得到",n:"排不到"}
 ];
 var ROUTES=[
@@ -1145,6 +1145,7 @@ var RULES=[
 var KEY="cian-plan-v1";
 var state={checks:{},rules:{},gates:{},vill:""};
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw)||{};state.checks=p.checks||{};state.rules=p.rules||{};state.gates=p.gates||{};state.vill=p.vill||"";}}catch(e){}
+if(!state.vill)state.vill="景行里";if(state.gates.g2===undefined||state.gates.g2==="")state.gates.g2="no";
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 var db=null,canWrite=true;
 function setSync(m){$("syncNote").textContent=m;}
@@ -1400,7 +1401,7 @@ var ADVICE=[
  ["設備補助不要拿太滿","拿了設備補助之後，營運不滿三年就收掉，要按沒用到的月份比例把錢繳回去。第一年還在試，設備先用倆倆現有的，真的缺再申請。","ok","實施計畫第拾參點",LAWURL],
  ["行政工作比想像多","每個月 5 日前要上補助平台填月報、成果花絮；簽到要用社會局的刷卡機；志工和講師的簽到表要本人親簽；單據要保存五年。這些要算一個固定的人來做，不能當成順便。","ok","實施計畫第拾參點",LAWURL],
  ["三件會出事的小事","服務時段場地內不能有競選文宣；不能賣健康食品；不能抽血或做醫療輔助行為。倆倆平常有護理人員，更要把日照和據點的活動分清楚。","ok","實施計畫第拾參點",LAWURL],
- ["今年底里長剛改選","地方選舉在 11 月底投票，新任里長 12 月 25 日就職。先確認倆倆所在的里是不是同一位里長。換人的話，前面談的都要重來，而且新里長上任頭一個月很忙，1 月 15 日會更趕。","ask","",""],
+ ["里長連任，不用重談","景行里里長陳千惠 115 年 11 月連任，新任期 12 月 25 日到 119 年 12 月 24 日。之前談的都還算數。就職前後那一兩週她會很忙，要約時間盡量排在 12 月 25 日之前或元旦之後，而且 1 月 15 日前要她親自在切結書上簽名蓋章。","ok","",""],
  ["升級到 C 級是多數據點走的路","{CSTAT}所以老闆要的 C 級不是特例，但都是先有據點才升上去的。","ok","C 級單位公開名單","https://data.gov.tw/dataset/135497"]
 ];
 var intel=null;
